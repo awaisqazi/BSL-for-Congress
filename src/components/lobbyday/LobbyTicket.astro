@@ -7,8 +7,8 @@
 // craft, its own motif.
 // One component, two places, so the styles are shared, not copied:
 //   variant="home": the home feature under the Hero. Its one button goes to
-//     /lobbyday/. Past the event day it renders nothing (build) and removes
-//     itself (browser, the morning after, Chicago time).
+//     /lobbyday/. Once the bus has left (the entry's start) it renders
+//     nothing (build) and removes itself (browser), with no redeploy.
 //   variant="page": the hero of /lobbyday/. The button scrolls to the
 //     registration form (#register), with the calendar links; past the event
 //     day those go and the "has passed" line shows instead. The page script in
@@ -32,7 +32,9 @@ guard();
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const isPage = variant === 'page';
-const render = Boolean(ev) && (isPage || live);
+// Home: down once the bus has left (the event's start), not at day's end.
+const started = ev ? Date.now() >= new Date(ev.start).getTime() : true;
+const render = Boolean(ev) && (isPage || (live && !started));
 const Head = isPage ? 'h1' : 'h2';
 const headId = `lt-head-${variant}`;
 const map = ev ? mapHref(ev) : null;
@@ -149,13 +151,18 @@ const tiles = ev ? [...hh.padStart(2, '0'), ':', ...mm] : [];
   </section>
 )}
 
-{live && ev && !isPage && (
-  <script is:inline define:vars={{ EXPIRES: ev.expires }}>
-    // The morning after (Chicago time) the home feature removes itself, even
-    // with no redeploy.
+{render && ev && !isPage && (
+  <script is:inline define:vars={{ EXPIRES: ev.expires, START: ev.start }}>
+    // Once the bus has left (the entry's start, an absolute instant, so the
+    // visitor's time zone does not matter) the home feature removes itself,
+    // even with no redeploy. The Chicago-date check stays as a backstop.
     (function () {
       var root = document.querySelector('[data-lt="home"]');
       if (!root) return;
+      if (Date.now() >= new Date(START).getTime()) {
+        root.remove();
+        return;
+      }
       var today = '';
       try {
         today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -168,7 +175,7 @@ const tiles = ev ? [...hh.padStart(2, '0'), ':', ...mm] : [];
   </script>
 )}
 
-{live && !isPage && (
+{render && !isPage && (
   <script>
     // Home: arm the entrance only when the feature starts below the fold, then
     // play it when it scrolls in (the shared reveal observer in motion.js adds

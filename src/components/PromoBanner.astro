@@ -7,8 +7,9 @@
 // Single source of truth: the events.json entry below (date, start, expiry).
 // The "Save My Seat" button leads to the event page, /lobbyday/, in the same
 // tab. If the entry is removed, or the Chicago date at build is past its
-// `expires`, nothing renders. In the browser, the inline script takes the bar
-// down the morning after (Chicago time) and for anyone who dismissed it,
+// `expires`, or the build runs after the bus has left (the entry's start),
+// nothing renders. In the browser, the inline script takes the bar down once
+// the start has passed and for anyone who dismissed it,
 // before first paint so it never flashes. `data-expires` also lets the site's
 // existing expiry scripts (RoadCTA, NextUp) remove it.
 //
@@ -32,7 +33,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const STORAGE_KEY = 'bsl-promo-lobbyday-2026-12-02';
 
 const ev = all.find((e) => e.id === EVENT_ID);
-const live = Boolean(ev && ev.rsvp && ev.expires && ev.expires >= todayChicago());
+// Down once the event has started (the bus has left), not at the end of its day.
+const live = Boolean(ev && ev.rsvp && ev.expires && ev.expires >= todayChicago() && Date.now() < new Date(ev.start).getTime());
 
 // Guard: the baked date and bus time must match the entry, so a moved event
 // fails the build instead of showing the wrong day or hour.
@@ -74,7 +76,7 @@ if (live) {
 )}
 
 {live && (
-  <script is:inline define:vars={{ STORAGE_KEY, EXPIRES: ev.expires }}>
+  <script is:inline define:vars={{ STORAGE_KEY, EXPIRES: ev.expires, START: ev.start }}>
     // Runs synchronously right after the markup, before the navbar is parsed
     // and before first paint: dismissed or expired bars never flash.
     var root = document.getElementById('bsl-promo');
@@ -92,7 +94,10 @@ if (live) {
       } catch (e) {
         today = '';
       }
-      if (/^\d{4}-\d{2}-\d{2}$/.test(today)) {
+      // Started: the bus has left (absolute instant, any time zone).
+      if (Date.now() >= new Date(START).getTime()) {
+        gone = true;
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(today)) {
         if (today > EXPIRES) gone = true;
       } else if (Date.now() > new Date(EXPIRES + 'T23:59:59').getTime()) {
         gone = true; // same local-time rule as data-expires elsewhere on the site
