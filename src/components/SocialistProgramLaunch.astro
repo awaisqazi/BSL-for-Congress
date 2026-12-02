@@ -1,0 +1,594 @@
+---
+// Chicago Socialist Program Launch (Fri Dec 4, 2026), the home feature right
+// under the Hero. The event is hosted by the Party for Socialism and
+// Liberation; our campaign will be there. Themed on the event's own flyer: the
+// flyer's red field (#d61213, sampled) with a faint darker Chicago ward map,
+// a row of Chicago six-point stars, the title in white heavy condensed caps
+// (Anton, used only here and in PromoBanner.astro), a full-width white band
+// carrying the red "Launch Event", the date line with a star between day and
+// hour, and the flyer's tilted white "Get your tickets!" tag as the button.
+// The flyer itself sits beside the copy on desktop and under it on phones.
+//
+// Facts come from the events.json entry through src/data/events.js: the
+// date, start time, venue, address, the body copy (the entry's `line`, which
+// says who hosts, that we will be there and the ticket price), the ticket link
+// (`rsvp`, Eventbrite) and the .ics files. Nothing here repeats them.
+// Strings: socprog.host, socprog.title_l1, socprog.title_l2, socprog.band,
+// socprog.cta (plus events.add_calendar and promo.new_tab) in src/i18n/en.json
+// and es.json, English baked in. Event data ships in both languages
+// (data-lang), as EventCard does.
+//
+// Expiry: past the event's end (or start, with no end) it renders nothing at
+// build, and in the browser it removes itself at that instant (absolute time,
+// any time zone), with no redeploy. Colors are component-local; the site
+// palette has no red on purpose.
+// Motion: plays when scrolled into view (motion.js observeNew), and only when
+// it starts below the fold. Without the script, or under reduced motion,
+// everything is static and complete.
+import { all, stamp, timeRange, dateLong, icsPath, mapHref, pick, startDate, todayChicago } from '../data/events.js';
+import en from '../i18n/en.json';
+
+const EVENT_ID = 'meetup-2026-12-04-chicago-socialist-program-launch';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const ev = all.find((e) => e.id === EVENT_ID) || null;
+const until = ev ? ev.end || ev.start : null;
+const live = Boolean(ev && ev.rsvp && ev.expires >= todayChicago() && Date.now() < new Date(until).getTime());
+
+// Guard: the baked host line must name the entry's sponsor.
+if (live && ev.sponsor && !en.socprog.host.includes(ev.sponsor)) {
+  throw new Error(`SocialistProgramLaunch: socprog.host no longer names the sponsor of events.json entry ${EVENT_ID}`);
+}
+
+// "Friday, Dec. 4" (the flyer's style) / "Viernes 4 de diciembre"
+const dayLine = (lang) => {
+  if (!ev) return '';
+  if (lang === 'es') {
+    const d = dateLong(ev, 'es').replace(/ de \d{4}$/, '');
+    return d.charAt(0).toUpperCase() + d.slice(1);
+  }
+  const s = stamp(ev, 'en');
+  return `${s.weekdayLong}, ${s.day.replace(/^(\w{3}) /, (m, mo) => (mo === 'May' ? 'May ' : `${mo}. `))}`;
+};
+const time = ev ? timeRange({ start: ev.start }, 'en') : ''; // "6:30 PM", same in Spanish on this site
+const venue = ev ? { en: pick(ev.location, 'en'), es: pick(ev.location, 'es') } : { en: '', es: '' };
+const street = ev ? ev.address.replace(/, Chicago$/, '') : '';
+const map = ev ? mapHref(ev) : null;
+
+const alt = {
+  en: `Event flyer in red and white: "The Chicago Socialist Program, Launch Event." It reads: "Join us for a night of politics, food, and music as we launch an exciting initiative to bring revolutionary socialism to Chicago!" ${dayLine('en')}, ${time}, ${venue.en}, ${street}. "Get your tickets!" With two protest photos, the Party for Socialism and Liberation seal and a QR code for tickets.`,
+  es: `Volante del evento en rojo y blanco, en inglés: "The Chicago Socialist Program, Launch Event" (lanzamiento del Programa Socialista de Chicago). Invita a una noche de política, comida y música para lanzar una iniciativa que traiga el socialismo revolucionario a Chicago. ${dayLine('es')}, ${time}, ${venue.es}, ${street}. "Get your tickets!" (consigue tus boletos). Con dos fotos de protestas, el sello del Partido por el Socialismo y la Liberación y un código QR para los boletos.`,
+};
+
+const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23.5 9.65 16.07 2.04 17.75 7.3 12 2.04 6.25 9.65 7.93Z';
+const flyer = `${base}/images/flyer-chicago-socialist-program-launch-2026-12-04.jpg`;
+---
+
+{live && ev && (
+  <section class="sp" id="socialist-program" aria-labelledby="sp-head" data-sp data-expires={ev.expires} data-until={until}>
+    <svg class="sp-map" viewBox="0 0 420 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="sp-city">
+          <path d="M150 20H300L305 90 318 160 330 230 345 300 362 360 385 420 400 470 410 560H360V600H262V540H215V470H170V420H120V330H95V250H135V190H55V160H0V120H70V90H118V50Z" />
+        </clipPath>
+      </defs>
+      <path class="sp-map-land" d="M150 20H300L305 90 318 160 330 230 345 300 362 360 385 420 400 470 410 560H360V600H262V540H215V470H170V420H120V330H95V250H135V190H55V160H0V120H70V90H118V50Z" />
+      <g class="sp-map-wards" clip-path="url(#sp-city)">
+        <path d="M118 90 300 95M135 190 320 196M95 250 335 256M120 330 350 336M170 420 385 422M215 470 400 472M262 540 410 540M200 20 205 190M250 20 256 330M180 250 185 330M210 336 215 470M300 336 302 470M290 472 298 600M150 196 152 250M330 422 335 540" />
+      </g>
+    </svg>
+
+    <div class="sp-grid container-wide">
+      <div class="sp-copy">
+        <p class="sp-host sp-a" style="--d: 0s" data-i18n="socprog.host">Hosted by the Party for Socialism and Liberation</p>
+
+        <p class="sp-stars sp-a" style="--d: 0.08s" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d={STAR} /></svg>
+          <svg viewBox="0 0 24 24"><path d={STAR} /></svg>
+          <span class="sp-stars-gap"></span>
+          <svg viewBox="0 0 24 24"><path d={STAR} /></svg>
+          <svg viewBox="0 0 24 24"><path d={STAR} /></svg>
+        </p>
+
+        <h2 class="sp-head" id="sp-head">
+          <span class="sp-t sp-a" style="--d: 0.16s" data-i18n="socprog.title_l1">The Chicago</span>
+          <span class="sp-t sp-a" style="--d: 0.26s" data-i18n="socprog.title_l2">Socialist Program</span>
+          <span class="sp-band sp-a" style="--d: 0.4s"><span class="sp-band-in" data-i18n="socprog.band">Launch Event</span></span>
+        </h2>
+
+        <p class="sp-line sp-a" style="--d: 0.5s"><span data-lang="en">{ev.line.en}</span><span data-lang="es" hidden>{ev.line.es}</span></p>
+
+        <p class="sp-when sp-a" style="--d: 0.58s">
+          <time datetime={startDate(ev)}><span data-lang="en">{dayLine('en')}</span><span data-lang="es" hidden>{dayLine('es')}</span></time>
+          <span class="sp-when-time"><svg class="sp-when-star" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg><time datetime={ev.start}>{time}</time></span>
+        </p>
+
+        <p class="sp-where sp-a" style="--d: 0.64s">
+          {map ? (
+            <a href={map} target="_blank" rel="noopener noreferrer">
+              <span class="sp-venue"><span data-lang="en">{venue.en}</span><span data-lang="es" hidden>{venue.es}</span></span>
+              <span class="sp-street">{street}</span>
+              <span class="sp-sr" data-i18n="promo.new_tab">(opens in a new tab)</span>
+            </a>
+          ) : (
+            <>
+              <span class="sp-venue"><span data-lang="en">{venue.en}</span><span data-lang="es" hidden>{venue.es}</span></span>
+              <span class="sp-street">{street}</span>
+            </>
+          )}
+        </p>
+
+        <div class="sp-actions sp-a" style="--d: 0.74s">
+          <a class="sp-tag" href={ev.rsvp} target="_blank" rel="noopener noreferrer">
+            <span data-i18n="socprog.cta">Get your tickets</span>
+            <span class="sp-sr" data-i18n="promo.new_tab">(opens in a new tab)</span>
+          </a>
+          <a class="sp-cal" data-lang="en" href={`${base}${icsPath(ev, 'en')}`} download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span data-i18n="events.add_calendar">Add to calendar</span>
+          </a>
+          <a class="sp-cal" data-lang="es" hidden href={`${base}${icsPath(ev, 'es')}`} download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span data-i18n="events.add_calendar">Agregar al calendario</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="sp-flyer sp-a" style="--d: 0.3s">
+        <img data-lang="en" src={flyer} width="675" height="900" alt={alt.en} loading="lazy" decoding="async" />
+        <img data-lang="es" hidden src={flyer} width="675" height="900" alt={alt.es} loading="lazy" decoding="async" />
+      </figure>
+    </div>
+  </section>
+)}
+
+{live && ev && (
+  <script is:inline define:vars={{ EXPIRES: ev.expires, UNTIL: until }}>
+    // Once the event has ended (an absolute instant, so the visitor's time
+    // zone does not matter) the feature removes itself, even with no
+    // redeploy; a page left open loses it at that moment. The Chicago-date
+    // check stays as a backstop.
+    (function () {
+      var root = document.querySelector('[data-sp]');
+      if (!root) return;
+      var today = '';
+      try {
+        today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) {
+        today = '';
+      }
+      var left = new Date(UNTIL).getTime() - Date.now();
+      if (left <= 0 || (/^\d{4}-\d{2}-\d{2}$/.test(today) && today > EXPIRES)) {
+        root.remove();
+        return;
+      }
+      if (left < 2147483647) setTimeout(function () { root.remove(); }, left);
+    })();
+  </script>
+)}
+
+{live && (
+  <script>
+    // Arm the entrance only when the feature starts below the fold, then play
+    // it when it scrolls in (the shared reveal observer in motion.js adds
+    // .visible). Already on screen, reduced motion, or no script: it stays static.
+    import { observeNew, REDUCED } from '../scripts/motion.js';
+    const root = document.querySelector<HTMLElement>('[data-sp]');
+    if (root && !REDUCED.matches && root.getBoundingClientRect().top > window.innerHeight * 0.85) {
+      root.classList.add('sp-armed');
+      observeNew(root);
+    }
+  </script>
+)}
+
+<style>
+  .sp {
+    --sp-red: #d61213; /* the flyer's field, sampled */
+    --sp-red-deep: #a80c0e;
+    --sp-ink: #c00f11; /* red type on white */
+    --sp-display: 'Anton', 'Outfit', system-ui, sans-serif;
+    position: relative;
+    overflow: clip;
+    color: var(--white);
+    background:
+      radial-gradient(90% 70% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
+      var(--sp-red);
+    padding: clamp(3rem, 2rem + 4vw, 5.5rem) 0 clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    border-bottom: 6px solid var(--white);
+  }
+
+  /* The flyer's faint darker-red ward map, behind the copy */
+  .sp-map {
+    position: absolute;
+    top: -4%;
+    left: 50%;
+    height: 112%;
+    width: auto;
+    translate: -78% 0;
+    pointer-events: none;
+  }
+
+  .sp-map-land {
+    fill: rgba(150, 6, 9, 0.24);
+  }
+
+  .sp-map-wards path {
+    fill: none;
+    stroke: rgba(214, 18, 19, 0.85);
+    stroke-width: 2;
+  }
+
+  .sp-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    align-items: center;
+    column-gap: clamp(2.5rem, 1rem + 4vw, 5.5rem);
+  }
+
+  .sp-copy {
+    container-type: inline-size;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .sp-host {
+    display: inline-block;
+    margin: 0 0 1.1rem;
+    padding: 5px 14px;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    text-wrap: balance;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+  }
+
+  .sp-stars {
+    display: flex;
+    justify-content: center;
+    gap: clamp(6px, 1.4cqi, 14px);
+    margin: 0 0 0.6rem;
+  }
+
+  .sp-stars svg {
+    width: clamp(26px, 5.4cqi, 48px);
+    height: auto;
+    fill: var(--white);
+  }
+
+  .sp-stars-gap {
+    width: clamp(18px, 6cqi, 60px);
+  }
+
+  .sp-head {
+    margin: 0;
+    font-family: var(--sp-display);
+    font-weight: 400; /* Anton has one weight, and it is heavy */
+    text-transform: uppercase;
+    line-height: 0.98;
+    letter-spacing: 0.005em;
+    color: var(--white);
+  }
+
+  .sp-t {
+    display: block;
+    font-size: clamp(2.6rem, 12.2cqi, 6.4rem);
+  }
+
+  /* Spanish runs longer: "Programa Socialista" sets a touch smaller. */
+  :global(html[lang='es']) .sp-t {
+    font-size: clamp(2.4rem, 10.4cqi, 5.6rem);
+  }
+
+  /* The white band runs the full width of the section, like the flyer's. */
+  .sp-band {
+    position: relative;
+    display: block;
+    margin: 0.32em 0 0;
+    padding: 0.06em 0 0.02em;
+    font-size: clamp(3rem, 15.4cqi, 8rem);
+    line-height: 1;
+    color: var(--sp-ink);
+    background: var(--white);
+  }
+
+  .sp-band::before,
+  .sp-band::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100vw;
+    background: var(--white);
+  }
+
+  .sp-band::before {
+    right: 100%;
+  }
+
+  .sp-band::after {
+    left: 100%;
+  }
+
+  .sp-band-in {
+    position: relative;
+    display: block;
+  }
+
+  :global(html[lang='es']) .sp-band {
+    font-size: clamp(2.2rem, 9.6cqi, 5.2rem);
+    padding: 0.12em 0 0.08em;
+  }
+
+  .sp-line {
+    max-width: 40rem;
+    margin: clamp(1.4rem, 1rem + 1.5vw, 2rem) auto 0;
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .sp-when {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.4em;
+    margin: clamp(1.4rem, 1rem + 1.4vw, 2rem) 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .sp-when-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    white-space: nowrap;
+  }
+
+  .sp-when-star {
+    width: 0.5em;
+    height: 0.5em;
+    fill: var(--white);
+  }
+
+  .sp-where {
+    margin: 0.6rem 0 0;
+    font-family: var(--font-display);
+    line-height: 1.25;
+  }
+
+  .sp-where a,
+  .sp-where > span {
+    color: inherit;
+  }
+
+  .sp-where a {
+    display: inline-block;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .sp-venue {
+    display: block;
+    font-size: clamp(1.2rem, 0.95rem + 1.1vw, 1.75rem);
+    font-weight: 700;
+  }
+
+  .sp-street {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: clamp(1.05rem, 0.9rem + 0.7vw, 1.4rem);
+    font-weight: 600;
+  }
+
+  .sp-where a:hover .sp-street {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .sp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.1rem 2rem;
+    margin-top: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  }
+
+  /* The flyer's tilted white tag */
+  .sp-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 0.32em 1.05em 0.28em;
+    font-family: var(--sp-display);
+    font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.35rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    color: var(--sp-ink);
+    background: var(--white);
+    text-decoration: none;
+    rotate: -3deg;
+    box-shadow: 0 8px 0 var(--sp-red-deep), 0 14px 28px rgba(80, 0, 0, 0.35);
+    transition: rotate var(--duration-normal) var(--ease-out-back), translate var(--duration-normal) var(--ease-default), box-shadow var(--duration-normal) var(--ease-default);
+  }
+
+  .sp-tag:hover,
+  .sp-tag:focus-visible {
+    rotate: 0deg;
+    translate: 0 -2px;
+    box-shadow: 0 10px 0 var(--sp-red-deep), 0 18px 34px rgba(80, 0, 0, 0.4);
+  }
+
+  .sp-tag:active {
+    translate: 0 2px;
+    box-shadow: 0 4px 0 var(--sp-red-deep), 0 8px 18px rgba(80, 0, 0, 0.35);
+  }
+
+  .sp-cal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 4px;
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+    border-radius: var(--radius-sm);
+  }
+
+  .sp-cal:hover {
+    text-decoration-color: var(--white);
+  }
+
+  .sp-tag:focus-visible,
+  .sp-cal:focus-visible,
+  .sp-where a:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 5px;
+  }
+
+  .sp-tag:focus-visible {
+    outline-offset: 7px;
+  }
+
+  /* The flyer, framed and tilted like the site's event photos */
+  .sp-flyer {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 10px;
+    background: var(--white);
+    --tilt: 2.5deg;
+    rotate: var(--tilt);
+    box-shadow: 0 22px 48px rgba(70, 0, 0, 0.42), 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .sp-flyer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 675 / 900;
+  }
+
+  .sp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Tablets and phones: one column, the flyer under the copy */
+  @media (max-width: 959px) {
+    .sp-grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: clamp(2.75rem, 2rem + 3vw, 3.5rem);
+    }
+
+    .sp-flyer {
+      justify-self: center;
+      width: min(68%, 330px);
+      --tilt: 2deg;
+    }
+
+    .sp-map {
+      translate: -50% 0;
+      height: 70%;
+      opacity: 0.7;
+    }
+  }
+
+  @media (max-width: 479px) {
+    /* Phones: the host line drops its pill so the long Spanish one reads
+       as two calm lines instead of a stretched capsule. */
+    .sp-host {
+      display: block;
+      max-width: 19rem;
+      margin-inline: auto;
+      padding: 0 0 0.75rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      border: 0;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 0;
+    }
+
+    .sp-when {
+      font-size: 1.65rem;
+    }
+
+    .sp-line {
+      font-size: 1.05rem;
+    }
+
+    .sp-actions {
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+  }
+
+  /* Entrance: static by default. .sp-armed holds the pieces back until the
+     shared reveal observer adds .visible. */
+  .sp-armed:not(.visible) .sp-a {
+    opacity: 0;
+  }
+
+  .sp-armed.visible .sp-a {
+    animation: sp-up 0.6s var(--ease-default) var(--d, 0s) both;
+  }
+
+  .sp-armed.visible .sp-band {
+    animation-name: sp-wipe;
+  }
+
+  .sp-armed.visible .sp-flyer {
+    animation: sp-drop 0.7s var(--ease-out-back) var(--d, 0s) both;
+  }
+
+  @keyframes sp-up {
+    from { opacity: 0; translate: 0 18px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes sp-wipe {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); }
+    to { opacity: 1; clip-path: inset(0 -100vw 0 -100vw); }
+  }
+
+  @keyframes sp-drop {
+    from { opacity: 0; translate: 0 -24px; rotate: -4deg; }
+    to { opacity: 1; translate: 0 0; rotate: var(--tilt); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-armed .sp-a,
+    .sp-armed.visible .sp-a {
+      opacity: 1;
+      animation: none;
+    }
+
+    .sp-tag {
+      transition: none;
+    }
+  }
+</style>

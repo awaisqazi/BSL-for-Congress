@@ -1,17 +1,22 @@
 ---
-// Sitewide announcement bar for Springfield Lobby Day, Wed Dec 2, 2026 (the
-// bus to the State Capitol). Layout.astro mounts it at the very top of <body>
-// on every public page (not /links, not /fundraiser, and /admin/ does not use
-// Layout).
+// Sitewide announcement bar for the Chicago Socialist Program Launch, Fri Dec
+// 4, 2026 (hosted by the Party for Socialism and Liberation; our campaign will
+// be there). Layout.astro mounts it at the very top of <body> on every public
+// page (not /links, /fundraiser, /genz, /rsvp or /lobbyday, which pass
+// promo={false}; /admin/ does not use Layout).
 //
-// Single source of truth: the events.json entry below (date, start, expiry).
-// The "Save My Seat" button leads to the event page, /lobbyday/, in the same
-// tab. If the entry is removed, or the Chicago date at build is past its
-// `expires`, or the build runs after the bus has left (the entry's start),
-// nothing renders. In the browser, the inline script takes the bar down once
-// the start has passed and for anyone who dismissed it,
-// before first paint so it never flashes. `data-expires` also lets the site's
-// existing expiry scripts (RoadCTA, NextUp) remove it.
+// Dressed in the event flyer's language: the flyer's red field, Chicago
+// six-point stars, the label in white heavy condensed caps (Anton, used only
+// here and in SocialistProgramLaunch.astro), a white pill button in red.
+//
+// Single source of truth: the events.json entry below (date, start, end,
+// ticket link). "Get tickets" opens the entry's rsvp (Eventbrite) in a new
+// tab. If the entry is removed, or the build runs after the event has ended
+// (its `end`, or its `start` when it has no end), nothing renders. In the
+// browser, the inline script takes the bar down at that same instant (an
+// absolute time, so the visitor's time zone does not matter) and for anyone
+// who dismissed it, before first paint so it never flashes. `data-expires`
+// also lets the site's existing expiry scripts (RoadCTA, NextUp) remove it.
 //
 // Layout: the navbar is position: fixed. This element sits in flow at the top
 // (its height reserves the space) and holds a fixed bar. Its presence turns on
@@ -21,34 +26,36 @@
 // --promo-h. Once the reader scrolls, the bar tucks up and the nav slides to
 // top 0, so the fixed chrome below the fold is exactly what it was before.
 //
-// Strings: lobbyday.bar_*, lobbyday.cta and promo.close in src/i18n/en.json
+// Strings: socprog.bar_*, promo.new_tab and promo.close in src/i18n/en.json
 // and es.json (English baked in here).
 import { all, stamp, timeRange, todayChicago } from '../data/events.js';
 import en from '../i18n/en.json';
 import es from '../i18n/es.json';
-import Countdown from './Countdown.astro';
 
-const EVENT_ID = 'meetup-2026-12-02-springfield-lobby-day';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const STORAGE_KEY = 'bsl-promo-lobbyday-2026-12-02';
+const EVENT_ID = 'meetup-2026-12-04-chicago-socialist-program-launch';
+const STORAGE_KEY = 'bsl-promo-socprog-2026-12-04';
 
 const ev = all.find((e) => e.id === EVENT_ID);
-// Down once the event has started (the bus has left), not at the end of its day.
-const live = Boolean(ev && ev.rsvp && ev.expires && ev.expires >= todayChicago() && Date.now() < new Date(ev.start).getTime());
+// Up until the event is over: its end, or its start when it has no end.
+const until = ev ? ev.end || ev.start : null;
+const live = Boolean(ev && ev.rsvp && ev.expires && ev.expires >= todayChicago() && Date.now() < new Date(until).getTime());
 
-// Guard: the baked date and bus time must match the entry, so a moved event
+// Guard: the baked date and start time must match the entry, so a moved event
 // fails the build instead of showing the wrong day or hour.
 if (live) {
   const s = { en: stamp(ev, 'en'), es: stamp(ev, 'es') };
-  const hour = timeRange(ev, 'en').replace(':00', ''); // "6:00 AM" -> "6 AM"
+  const time = timeRange({ start: ev.start }, 'en'); // "6:30 PM"
+  const flat = (x) => x.toLowerCase().replace(/,/g, '');
   const ok =
-    en.lobbyday.bar_date === `${s.en.weekday}, ${s.en.day}` &&
-    es.lobbyday.bar_date.toLowerCase() === `${s.es.weekday}, ${s.es.day}`.toLowerCase() &&
-    Boolean(hour) &&
-    en.lobbyday.bar_where.includes(hour) &&
-    es.lobbyday.bar_where.includes(hour);
-  if (!ok) throw new Error(`PromoBanner: lobbyday.bar_date / lobbyday.bar_where in the i18n files no longer match events.json entry ${EVENT_ID}`);
+    en.socprog.bar_date === `${s.en.weekday}, ${s.en.day}` &&
+    flat(es.socprog.bar_date) === flat(`${s.es.weekday} ${s.es.day}`) &&
+    Boolean(time) &&
+    en.socprog.bar_time === time &&
+    es.socprog.bar_time === time;
+  if (!ok) throw new Error(`PromoBanner: socprog.bar_date / socprog.bar_time in the i18n files no longer match events.json entry ${EVENT_ID}`);
 }
+
+const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23.5 9.65 16.07 2.04 17.75 7.3 12 2.04 6.25 9.65 7.93Z';
 ---
 
 {live && (
@@ -56,15 +63,18 @@ if (live) {
     <div class="promo-bar" data-promo-bar>
       <div class="promo-inner">
         <p class="promo-info">
-          <svg class="promo-star" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z" fill="currentColor"/></svg>
+          <span class="promo-stars" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d={STAR} fill="currentColor" /></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d={STAR} fill="currentColor" /></svg>
+          </span>
           <span class="promo-text">
-            <strong class="promo-label" id="bsl-promo-label" data-i18n="lobbyday.bar_label">Springfield Lobby Day</strong>
-            <span class="promo-meta"><span data-i18n="lobbyday.bar_date">Wed, Dec 2</span><span class="promo-sep" aria-hidden="true">·</span><span data-i18n="lobbyday.bar_where">Bus leaves 6 AM</span></span>
-            <span class="promo-cd"><Countdown start={ev.start} variant="bar" delay={0.9} /></span>
+            <strong class="promo-label" id="bsl-promo-label" data-i18n="socprog.bar_label">Chicago Socialist Program Launch</strong>
+            <span class="promo-meta"><span data-i18n="socprog.bar_date">Fri, Dec 4</span><svg class="promo-sep" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg><span data-i18n="socprog.bar_time">6:30 PM</span></span>
           </span>
         </p>
-        <a class="promo-cta" href={`${base}/lobbyday/`}>
-          <span data-i18n="lobbyday.cta">Save My Seat</span>
+        <a class="promo-cta" href={ev.rsvp} target="_blank" rel="noopener noreferrer">
+          <span data-i18n="socprog.bar_cta">Get tickets</span>
+          <span class="promo-sr" data-i18n="promo.new_tab">(opens in a new tab)</span>
         </a>
         <button type="button" class="promo-close" data-promo-close>
           <span class="promo-sr" data-i18n="promo.close">Hide this announcement</span>
@@ -76,7 +86,7 @@ if (live) {
 )}
 
 {live && (
-  <script is:inline define:vars={{ STORAGE_KEY, EXPIRES: ev.expires, START: ev.start }}>
+  <script is:inline define:vars={{ STORAGE_KEY, EXPIRES: ev.expires, UNTIL: until }}>
     // Runs synchronously right after the markup, before the navbar is parsed
     // and before first paint: dismissed or expired bars never flash.
     var root = document.getElementById('bsl-promo');
@@ -87,21 +97,16 @@ if (live) {
       } catch (e) {
         gone = false;
       }
-      // Expired: the Chicago calendar date is past the event day.
+      // Over: the event has ended (absolute instant, any time zone).
+      if (Date.now() >= new Date(UNTIL).getTime()) gone = true;
+      // Backstop: the Chicago calendar date is past the event day.
       var today = '';
       try {
         today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
       } catch (e) {
         today = '';
       }
-      // Started: the bus has left (absolute instant, any time zone).
-      if (Date.now() >= new Date(START).getTime()) {
-        gone = true;
-      } else if (/^\d{4}-\d{2}-\d{2}$/.test(today)) {
-        if (today > EXPIRES) gone = true;
-      } else if (Date.now() > new Date(EXPIRES + 'T23:59:59').getTime()) {
-        gone = true; // same local-time rule as data-expires elsewhere on the site
-      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(today) && today > EXPIRES) gone = true;
 
       if (gone) {
         root.remove();
@@ -132,6 +137,17 @@ if (live) {
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
+        // Still open when the event ends: take it down then, no reload needed.
+        var left = new Date(UNTIL).getTime() - Date.now();
+        var drop = function () {
+          window.removeEventListener('scroll', onScroll);
+          if (ro) ro.disconnect();
+          root.remove();
+          html.classList.remove('promo-tucked');
+          html.style.removeProperty('--promo-h');
+        };
+        if (left > 0 && left < 2147483647) setTimeout(drop, left);
+
         var close = root.querySelector('[data-promo-close]');
         if (close) {
           close.addEventListener('click', function () {
@@ -144,11 +160,7 @@ if (live) {
             if (ro) ro.disconnect();
             html.classList.add('promo-tucked');
             root.classList.add('is-closing');
-            setTimeout(function () {
-              root.remove();
-              html.classList.remove('promo-tucked');
-              html.style.removeProperty('--promo-h');
-            }, 320);
+            setTimeout(drop, 320);
           });
         }
       }
@@ -176,8 +188,11 @@ if (live) {
 </style>
 
 <style>
-  /* In flow: reserves the bar's height above the page so nothing is covered. */
+  /* Component-local flyer colors (the site palette has no red on purpose). */
   .promo {
+    --sp-red: #d61213; /* sampled from the flyer's field */
+    --sp-red-deep: #b30d0f;
+    --sp-red-ink: #c00f11; /* red type on white: 6.3:1 */
     position: relative;
     height: var(--promo-h, 50px);
     transition: height var(--duration-normal) var(--ease-default);
@@ -187,6 +202,7 @@ if (live) {
     height: 0;
   }
 
+  /* In flow: reserves the bar's height above the page so nothing is covered. */
   .promo-bar {
     position: fixed;
     top: 0;
@@ -194,10 +210,10 @@ if (live) {
     right: 0;
     z-index: 9998; /* level with the navbar; under the drawer and petition modal (9999) */
     overflow: hidden;
-    color: var(--cream-light);
-    background: linear-gradient(100deg, var(--blue-deeper) 0%, #0479ab 55%, var(--blue-dark) 100%);
-    border-bottom: 2px solid var(--orange);
-    box-shadow: 0 2px 12px rgba(3, 109, 153, 0.25);
+    color: var(--white);
+    background: var(--sp-red);
+    border-bottom: 3px solid var(--white);
+    box-shadow: 0 2px 12px rgba(120, 8, 10, 0.3);
     animation: promo-in 0.5s var(--ease-default) 0.05s backwards;
     transition: transform var(--duration-normal) var(--ease-default);
   }
@@ -210,25 +226,6 @@ if (live) {
 
   html.promo-tucked .promo-bar {
     transform: translateY(-100%);
-  }
-
-  /* A slow shimmer sweep, now and then */
-  .promo-bar::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 30%;
-    pointer-events: none;
-    background: linear-gradient(100deg, transparent 0%, rgba(254, 245, 230, 0.16) 45%, rgba(254, 245, 230, 0.26) 50%, rgba(254, 245, 230, 0.16) 55%, transparent 100%);
-    transform: translateX(-120%) skewX(-18deg);
-    animation: promo-shimmer 9s ease-in-out 1.6s infinite;
-  }
-
-  @keyframes promo-shimmer {
-    0% { transform: translateX(-120%) skewX(-18deg); }
-    22%, 100% { transform: translateX(420%) skewX(-18deg); }
   }
 
   .promo-inner {
@@ -248,66 +245,49 @@ if (live) {
     grid-area: info;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin: 0;
     min-width: 0;
   }
 
-  .promo-star {
+  .promo-stars {
     flex: none;
-    color: var(--orange);
-    filter: drop-shadow(0 0 4px rgba(230, 136, 28, 0.6));
-    animation: promo-twinkle 3.2s ease-in-out 1s infinite;
+    display: inline-flex;
+    gap: 3px;
   }
 
-  @keyframes promo-twinkle {
-    0%, 100% { scale: 1; rotate: 0deg; }
-    50% { scale: 1.18; rotate: 14deg; }
-  }
-
-  /* Label on top; date, place and the countdown stamp underneath. */
+  /* Desktop: label and meta on one line, like the flyer's headline row. */
   .promo-text {
-    display: grid;
-    grid-template-columns: auto auto;
-    grid-template-areas:
-      'label label'
-      'meta cd';
-    justify-content: start;
-    align-items: center;
-    column-gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 14px;
     row-gap: 2px;
     min-width: 0;
-    font-family: var(--font-display);
     line-height: 1.15;
   }
 
   .promo-label {
-    grid-area: label;
-    font-size: 13px;
-    font-weight: 900;
+    font-family: 'Anton', 'Outfit', system-ui, sans-serif;
+    font-size: 19px;
+    font-weight: 400; /* Anton has one (heavy) weight */
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--gold-soft);
-    white-space: nowrap;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
   }
 
   .promo-meta {
-    grid-area: meta;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
     white-space: nowrap;
   }
 
-  .promo-cd {
-    grid-area: cd;
-    display: flex;
-    line-height: 1;
-  }
-
   .promo-sep {
-    margin: 0 6px;
-    opacity: 0.7;
+    margin: 0 7px;
   }
 
   .promo-cta {
@@ -316,29 +296,30 @@ if (live) {
     align-items: center;
     justify-content: center;
     min-height: 36px;
-    padding: 6px 18px;
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 800;
+    padding: 6px 20px;
+    font-family: 'Anton', 'Outfit', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     line-height: 1.1;
     white-space: nowrap;
-    color: var(--white);
-    background: var(--orange);
-    border-radius: var(--radius-md);
-    animation: pulse-glow 2s ease-in-out infinite;
-    transition: background var(--duration-fast) var(--ease-default), translate var(--duration-fast) var(--ease-default);
+    color: var(--sp-red-ink);
+    background: var(--white);
+    border-radius: 999px;
+    box-shadow: 0 2px 0 var(--sp-red-deep);
+    transition: background var(--duration-fast) var(--ease-default), translate var(--duration-fast) var(--ease-default), box-shadow var(--duration-fast) var(--ease-default);
   }
 
   .promo-cta:hover {
-    background: var(--orange-dark);
+    background: var(--cream-light);
     translate: 0 -1px;
+    box-shadow: 0 3px 0 var(--sp-red-deep);
   }
 
   .promo-cta:focus-visible,
   .promo-close:focus-visible {
-    outline: 3px solid var(--gold-soft);
+    outline: 3px solid var(--white);
     outline-offset: 2px;
   }
 
@@ -350,15 +331,15 @@ if (live) {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--cream-light);
+    color: var(--white);
     border-radius: 50%;
-    opacity: 0.85;
+    opacity: 0.9;
     transition: opacity var(--duration-fast) var(--ease-default), background var(--duration-fast) var(--ease-default);
   }
 
   .promo-close:hover {
     opacity: 1;
-    background: rgba(254, 245, 230, 0.14);
+    background: rgba(255, 255, 255, 0.16);
   }
 
   .promo-sr {
@@ -370,11 +351,8 @@ if (live) {
     white-space: nowrap;
   }
 
-  /* Narrow screens: the same single band as desktop (star, text, button,
-     close, all centered on one line of sight), but the text may wrap. The
-     label sits on top; the date, the bus time and the countdown stamp flow
-     as one sentence under it, so everything shares one left edge even when
-     the long Spanish strings break. */
+  /* Narrow screens: the label on top (it may wrap; the Spanish one is long),
+     date and time under it, the button and close on the right. */
   @media (max-width: 699px) {
     .promo-inner {
       padding: 7px 0 7px 14px;
@@ -383,37 +361,28 @@ if (live) {
     }
 
     .promo-text {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      column-gap: 8px;
+      flex-direction: column;
+      align-items: flex-start;
       row-gap: 3px;
-      line-height: 1.25;
     }
 
     .promo-label {
-      flex: 0 0 100%;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      white-space: normal;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      line-height: 1.12;
     }
 
     .promo-meta {
-      font-size: 12px;
-      letter-spacing: 0.01em;
-      white-space: normal;
+      font-size: 13px;
     }
 
     .promo-cta {
       min-height: 40px;
-      max-width: 136px;
-      padding: 6px 12px;
-      font-size: 12px;
-      letter-spacing: 0.05em;
-      line-height: 1.1;
+      max-width: 120px;
+      padding: 6px 14px;
+      font-size: 13.5px;
       text-align: center;
       white-space: normal;
-      border-radius: 999px;
     }
 
     /* 44px tap target, visually light, tight to the right edge. */
@@ -423,52 +392,41 @@ if (live) {
     }
   }
 
-  /* Phones: the star gives its room to the words. */
+  /* Phones: the stars give their room to the words. */
   @media (max-width: 479px) {
     .promo-inner {
       padding-left: 12px;
       column-gap: 8px;
     }
 
-    .promo-star {
+    .promo-stars {
       display: none;
     }
 
     .promo-label {
-      font-size: 11.5px;
-      letter-spacing: 0.04em;
+      font-size: 14px;
+      letter-spacing: 0.02em;
     }
 
     .promo-meta {
-      font-size: 11.5px;
-      letter-spacing: 0;
-    }
-
-    .promo-sep {
-      margin: 0 4px;
+      font-size: 12.5px;
     }
 
     .promo-cta {
-      max-width: 128px;
+      max-width: 108px;
       padding: 6px 12px;
-      font-size: 11.5px;
+      font-size: 13px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .promo-bar,
-    .promo-bar::after,
-    .promo-star,
-    .promo-cta {
+    .promo-bar {
       animation: none;
     }
 
-    .promo-bar::after {
-      display: none;
-    }
-
     .promo,
-    .promo-bar {
+    .promo-bar,
+    .promo-cta {
       transition: none;
     }
   }

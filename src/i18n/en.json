@@ -817,6 +817,17 @@
     "planks": "Tax the rich. Fund the schools. Property tax relief.",
     "follow": "Follow the campaign"
   },
+  "socprog": {
+    "bar_label": "Chicago Socialist Program Launch",
+    "bar_date": "Fri, Dec 4",
+    "bar_time": "6:30 PM",
+    "bar_cta": "Get tickets",
+    "host": "Hosted by the Party for Socialism and Liberation",
+    "title_l1": "The Chicago",
+    "title_l2": "Socialist Program",
+    "band": "Launch Event",
+    "cta": "Get your tickets"
+  },
   "lobbyday": {
     "bar_label": "Springfield Lobby Day",
     "bar_date": "Wed, Dec 2",

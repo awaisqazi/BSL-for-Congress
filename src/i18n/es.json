@@ -817,6 +817,17 @@
     "planks": "Que paguen los ricos. Que se financien las escuelas. Alivio en los impuestos a la propiedad.",
     "follow": "Sigue la campaña"
   },
+  "socprog": {
+    "bar_label": "Lanzamiento del Programa Socialista de Chicago",
+    "bar_date": "Vie 4 dic",
+    "bar_time": "6:30 PM",
+    "bar_cta": "Consigue boletos",
+    "host": "Organiza el Partido por el Socialismo y la Liberación",
+    "title_l1": "Programa Socialista",
+    "title_l2": "de Chicago",
+    "band": "Evento de lanzamiento",
+    "cta": "Consigue tus boletos"
+  },
   "lobbyday": {
     "bar_label": "Día de Cabildeo en Springfield",
     "bar_date": "Mié, 2 dic",

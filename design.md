@@ -219,6 +219,7 @@ linkspage.*            → The only i18n keys on /links: canvass_team, petition_
 latest.*               → Latest strip (home) + /news pages: UI labels only (label, headline, sub, cta, read, receipt, past, rsvp, search_*, ...). Post copy is NOT here; see 7b
 rapid.*                → RapidResponse.astro: the social media rapid response team card on /news/ and /volunteer
 events.*               → Show Up block (home and /volunteer), MiniCalendar (`events.cal_*`), /news pointer
+socprog.*              → Chicago Socialist Program Launch (Dec 4, 2026): the announcement bar (`socprog.bar_*`, PromoBanner.astro) and the home feature under the Hero (SocialistProgramLaunch.astro)
 ```
 
 ### Dead i18n Keys
@@ -364,7 +365,7 @@ Each page (except `links.astro`) imports `Layout`, `Navbar`, page-specific compo
 
 | Route | File | Composition |
 |---|---|---|
-| `/` | [src/pages/index.astro](src/pages/index.astro) | Hero > ShowUp > ThePromise > MeetOrganizer > PlatformGrid (results) > UpNext > LatestStrip > AnointmentBanner > NextUp > RoadCTA > SolidarityTicker |
+| `/` | [src/pages/index.astro](src/pages/index.astro) | Hero > SocialistProgramLaunch (Dec 4 feature, gone once the event ends; see below) > ShowUp > ThePromise > MeetOrganizer > PlatformGrid (results) > UpNext > LatestStrip > AnointmentBanner > NextUp > RoadCTA > SolidarityTicker |
 | `/platform` | [src/pages/platform.astro](src/pages/platform.astro) | PlatformHero → PolicyGrid → UpNext (`tone="light" pull={false}`) → UnboughtBanner |
 | `/meet` | [src/pages/meet.astro](src/pages/meet.astro) | MeetHero → EarlyLife → WardRecord → SocialistValues |
 | `/movement` | [src/pages/movement.astro](src/pages/movement.astro) | MachineHero → MovementSection → MachineSection → BallotFight |
@@ -378,6 +379,11 @@ Each page (except `links.astro`) imports `Layout`, `Navbar`, page-specific compo
 | `/canvass/` | [src/pages/canvass.astro](src/pages/canvass.astro) | Short intro (the campaign's "Not me, but we") > the canvass team form (`canvass/TeamForm.astro`). See [Canvass Team](#canvass-team-canvassteamformastro-on-canvass) |
 | `/links` | [src/pages/links.astro](src/pages/links.astro) | Linktree-style; uses Layout but **omits** Navbar/Footer |
 | `/admin/` | [src/pages/admin/index.astro](src/pages/admin/index.astro) | Staff-only Admin desk. Standalone page (no Layout, Navbar, Footer, PetitionModal or i18n), `noindex,nofollow`, not linked anywhere. See [Admin desk](#admin-desk) |
+
+### Announcement bar and the Dec 4 home feature
+
+- **Bar** ([src/components/PromoBanner.astro](src/components/PromoBanner.astro)): sitewide strip above the navbar, one event at a time, read from its events.json entry. Since Dec 2, 2026 it promotes the Chicago Socialist Program Launch (Fri Dec 4, hosted by the Party for Socialism and Liberation; we attend). Flyer red `#d61213`, Chicago six-point stars, label in Anton caps, white pill "Get tickets" to the Eventbrite `rsvp` in a new tab. It stays up until the entry's `end` (its `start` when there is none) at build and in the browser, absolute instants. Dismiss key `bsl-promo-socprog-2026-12-04`. Pages pass `promo={false}` to turn it off.
+- **Home feature** ([src/components/SocialistProgramLaunch.astro](src/components/SocialistProgramLaunch.astro)): right under the Hero. Built in HTML/CSS on the event flyer's look: red field with a faint ward map, star row, Anton title, full-width white band with red "Launch Event", date line, the tilted white ticket tag, the flyer image (`public/images/flyer-chicago-socialist-program-launch-2026-12-04.jpg`) beside the copy (under it on phones). Date, time, venue, body copy, ticket link and .ics come from the entry. Red stays component-local; Anton (in the global Google Fonts import) is used only in these two components. Same expiry as the bar.
 
 ### Per-Page SEO
 
