@@ -437,8 +437,8 @@
       "es": "Subasta de arte por la Planilla Socialista"
     },
     "line": {
-      "en": "Chicago DSA's silent art auction for its PAC and the Socialist Slate: art, food and a bar. RSVP now; tickets are on sale, linked from the RSVP page.",
-      "es": "Subasta silenciosa de arte de Chicago DSA para su PAC y la Planilla Socialista: arte, comida y barra. Confirma tu asistencia; los boletos ya están a la venta, con el enlace en la página de confirmación."
+      "en": "Chicago DSA's silent art auction for its PAC and the Socialist Slate: art, food and a bar. Tickets are $20 plus fees on Eventbrite, or $30 at the door if any are left.",
+      "es": "Subasta silenciosa de arte de Chicago DSA para su PAC y la Planilla Socialista: arte, comida y barra. Los boletos cuestan $20 más cargos en Eventbrite, o $30 en la puerta si quedan."
     },
     "start": "2026-12-05T17:00:00-06:00",
     "end": "2026-12-05T21:00:00-06:00",
@@ -448,10 +448,10 @@
       "lat": 41.9323,
       "lng": -87.71283
     },
-    "rsvp": "https://actionnetwork.org/events/art-auction-cdsa-socialist-slate-fundraiser",
+    "rsvp": "https://www.eventbrite.com/e/cdsa-socialist-slate-silent-art-auction-fundraiser-tickets-2003685429056",
     "action": {
-      "en": "RSVP",
-      "es": "Confirmar asistencia"
+      "en": "Get tickets",
+      "es": "Consigue boletos"
     },
     "sponsor": "Chicago DSA",
     "source": "https://actionnetwork.org/events/art-auction-cdsa-socialist-slate-fundraiser",
@@ -614,8 +614,8 @@
       "es": "Lanzamiento del Programa Socialista de Chicago"
     },
     "line": {
-      "en": "The Party for Socialism and Liberation launches its Chicago Socialist Program with a night of politics, food and music. Our campaign will be there.",
-      "es": "El Partido por el Socialismo y la Liberación lanza su Programa Socialista de Chicago con una noche de política, comida y música. Nuestra campaña estará ahí."
+      "en": "The Party for Socialism and Liberation launches its Chicago Socialist Program with a night of politics, food and music. Our campaign will be there. Tickets are $5 to $20 on Eventbrite.",
+      "es": "El Partido por el Socialismo y la Liberación lanza su Programa Socialista de Chicago con una noche de política, comida y música. Nuestra campaña estará ahí. Los boletos cuestan de $5 a $20 en Eventbrite."
     },
     "start": "2026-12-04T18:30:00-06:00",
     "end": "2026-12-04T20:30:00-06:00",
@@ -627,8 +627,8 @@
     },
     "rsvp": "https://www.eventbrite.com/e/chicago-socialist-program-launch-tickets-2004724009478",
     "action": {
-      "en": "RSVP",
-      "es": "Confirmar asistencia"
+      "en": "Get tickets",
+      "es": "Consigue boletos"
     },
     "sponsor": "Party for Socialism and Liberation",
     "source": "https://www.eventbrite.com/e/chicago-socialist-program-launch-tickets-2004724009478",
@@ -854,8 +854,8 @@
       "es": "Caminata por Byron: lanzamiento de la fase 2"
     },
     "line": {
-      "en": "Phase 2 of our canvass starts here. Knock doors with neighbors and talk with them about the ward.",
-      "es": "Aquí arranca la fase 2 de nuestras caminatas. Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+      "en": "Phase 2 of our canvass starts here. Knock doors with neighbors, then join the post-canvass social at New Rose, 2058 W Cermak Rd.",
+      "es": "Aquí arranca la fase 2 de nuestras caminatas. Toca puertas con tus vecinos y después acompáñanos en la convivencia en New Rose, 2058 W Cermak Rd."
     },
     "start": "2026-12-05T12:00:00-06:00",
     "end": "2026-12-05T15:00:00-06:00",
