@@ -909,6 +909,68 @@
     "expires": "2026-12-06"
   },
   {
+    "id": "canvass-2026-12-07-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2026-12-07T17:00:00-06:00",
+    "end": "2026-12-07T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2026-12-07"
+  },
+  {
+    "id": "canvass-2026-12-09-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2026-12-09T17:00:00-06:00",
+    "end": "2026-12-09T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2026-12-09"
+  },
+  {
     "id": "canvass-2026-12-12-ipo",
     "kind": "canvass",
     "title": {
@@ -971,6 +1033,68 @@
     "expires": "2026-12-13"
   },
   {
+    "id": "canvass-2026-12-14-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2026-12-14T17:00:00-06:00",
+    "end": "2026-12-14T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2026-12-14"
+  },
+  {
+    "id": "canvass-2026-12-16-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2026-12-16T17:00:00-06:00",
+    "end": "2026-12-16T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2026-12-16"
+  },
+  {
     "id": "canvass-2026-12-19-ipo",
     "kind": "canvass",
     "title": {
@@ -1031,6 +1155,595 @@
     "sponsor": null,
     "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
     "expires": "2026-12-20"
+  },
+  {
+    "id": "canvass-2026-12-21-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2026-12-21T17:00:00-06:00",
+    "end": "2026-12-21T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2026-12-21"
+  },
+  {
+    "id": "canvass-2026-12-23-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2026-12-23T17:00:00-06:00",
+    "end": "2026-12-23T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2026-12-23"
+  },
+  {
+    "id": "canvass-2026-12-28-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2026-12-28T17:00:00-06:00",
+    "end": "2026-12-28T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2026-12-28"
+  },
+  {
+    "id": "canvass-2026-12-30-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2026-12-30T17:00:00-06:00",
+    "end": "2026-12-30T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2026-12-30"
+  },
+  {
+    "id": "canvass-2027-01-04-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-04T17:00:00-06:00",
+    "end": "2027-01-04T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-01-04"
+  },
+  {
+    "id": "canvass-2027-01-06-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-06T17:00:00-06:00",
+    "end": "2027-01-06T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-01-06"
+  },
+  {
+    "id": "canvass-2027-01-11-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-11T17:00:00-06:00",
+    "end": "2027-01-11T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-01-11"
+  },
+  {
+    "id": "canvass-2027-01-13-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-13T17:00:00-06:00",
+    "end": "2027-01-13T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-01-13"
+  },
+  {
+    "id": "canvass-2027-01-18-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-18T17:00:00-06:00",
+    "end": "2027-01-18T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-01-18"
+  },
+  {
+    "id": "canvass-2027-01-20-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-20T17:00:00-06:00",
+    "end": "2027-01-20T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-01-20"
+  },
+  {
+    "id": "canvass-2027-01-25-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-25T17:00:00-06:00",
+    "end": "2027-01-25T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-01-25"
+  },
+  {
+    "id": "canvass-2027-01-27-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-27T17:00:00-06:00",
+    "end": "2027-01-27T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-01-27"
+  },
+  {
+    "id": "canvass-2027-02-01-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-02-01T17:00:00-06:00",
+    "end": "2027-02-01T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-02-01"
+  },
+  {
+    "id": "canvass-2027-02-03-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-02-03T17:00:00-06:00",
+    "end": "2027-02-03T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-02-03"
+  },
+  {
+    "id": "canvass-2027-02-08-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-02-08T17:00:00-06:00",
+    "end": "2027-02-08T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-02-08"
+  },
+  {
+    "id": "canvass-2027-02-10-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-02-10T17:00:00-06:00",
+    "end": "2027-02-10T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-02-10"
+  },
+  {
+    "id": "canvass-2027-02-15-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-02-15T17:00:00-06:00",
+    "end": "2027-02-15T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-02-15"
+  },
+  {
+    "id": "canvass-2027-02-17-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-02-17T17:00:00-06:00",
+    "end": "2027-02-17T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-02-17"
+  },
+  {
+    "id": "canvass-2027-02-22-ipo-evening",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-02-22T17:00:00-06:00",
+    "end": "2027-02-22T19:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Sign up",
+      "es": "Apúntate"
+    },
+    "sponsor": null,
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSf4yKsLO6OZM1fDQJ8JwKkGxTX9NTuKbtIErtIAAhd-LFQF5w/viewform",
+    "expires": "2027-02-22"
   },
   {
     "id": "wardnight-2026-11-24",
