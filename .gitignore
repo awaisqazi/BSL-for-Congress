@@ -35,6 +35,17 @@ Thumbs.db
 # Gemini AI artifacts
 .gemini/
 
+# marketing work stays local, never committed: event briefs, social graphics,
+# captions, transcripts of raw footage, loose design exports. Site assets that
+# pages actually serve go in public/ and are committed there.
+/events/
+/marketing/
+/*.png
+/*.jpg
+/*.sbv
+/*.srt
+/*Transcript*.txt
+
 # local tooling checkouts
 ffmpeg/
 remotion-video/

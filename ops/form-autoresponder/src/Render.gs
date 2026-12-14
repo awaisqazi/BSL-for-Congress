@@ -263,9 +263,10 @@ function fillTpl_(tpl, d, mode) {
   return s.replace(RX_PH_, function (m, k) { return (k in d) ? val_(d[k], mode) : m; });
 }
 
-function renderEmail_(top) {
-  var html = fillTpl_(SHELL_HTML, top, 'html');
-  var text = fillTpl_(SHELL_TXT, top, 'text')
+// shell: optional { html, text } templates in place of SHELL_HTML / SHELL_TXT (Outreach.gs).
+function renderEmail_(top, shell) {
+  var html = fillTpl_(shell ? shell.html : SHELL_HTML, top, 'html');
+  var text = fillTpl_(shell ? shell.text : SHELL_TXT, top, 'text')
     .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
   [html, text].forEach(function (out) {
     var left = out.match(RX_PH_);
@@ -984,7 +985,8 @@ function decide(formKey, answers, ctx) {
 
   var lang = pickLang_(formKey, a);
   out.lang = lang;
-  var plan = PLANNERS_[formKey]({ a: a, person: person, now: now, feed: feed, hist: hist, opt: opt, lang: lang, fp: out.fingerprint });
+  // ctx.planner / ctx.shell: optional, for one-off emails (Outreach.gs). Form submissions never set them.
+  var plan = (ctx.planner || PLANNERS_[formKey])({ a: a, person: person, now: now, feed: feed, hist: hist, opt: opt, lang: lang, fp: out.fingerprint });
   if (plan.skip) { out.reason = plan.skip; out.eventId = plan.eventId || out.eventId; return out; }
   out.variant = plan.variant + (plan.sub ? '-' + plan.sub : '');
   out.eventId = plan.eventId || out.eventId;
@@ -1026,7 +1028,7 @@ function decide(formKey, answers, ctx) {
     lang_note_lang: 'es',
     lang_block: blocks,
     footer_group: footerGroups
-  });
+  }, ctx.shell);
 
   out.send = true;
   out.reason = plan.note || '';

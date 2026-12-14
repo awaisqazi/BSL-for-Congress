@@ -277,8 +277,14 @@ console.log('Rules');
   ok(G.decide('rsvp', fx.answers, { feed, history: later, now: fx.now }).send, 'repeat: 11 minutes later should send');
   // Unknown "Language" answers fall back to both; the canvass language question is used.
   ok(G.decide('volunteer', Object.assign({}, G.FIXTURES.find((x) => x.form === 'volunteer').answers, { language: 'fr' }), { feed, history: [], now: fx.now }).lang === 'both', 'language: unknown value should be both');
-  // Feed slimming keeps the cache under 100 KB.
-  ok(JSON.stringify(feed).length < 95000, 'feed: slim feed is ' + JSON.stringify(feed).length + ' bytes');
+  // Each cached piece of the feed stays under CacheService's 100 KB, and a cached feed reads back whole.
+  const feedText = JSON.stringify(feed), pieces = G.feedChunks_(feedText);
+  ok(pieces.every((p) => Buffer.byteLength(p) < 100 * 1024) && pieces.join('') === feedText, 'feed: cache pieces');
+  const store = new Map([[G.FEED_CACHE_KEY_, String(pieces.length)], ...pieces.map((p, i) => [G.FEED_CACHE_KEY_ + '_' + i, p])]);
+  const cache = { get: (k) => store.get(k) ?? null };
+  ok(JSON.stringify(G.cachedFeed_(cache)) === feedText, 'feed: cached feed differs');
+  store.delete(G.FEED_CACHE_KEY_ + '_' + (pieces.length - 1));
+  ok(G.cachedFeed_(cache) === null, 'feed: a missing piece must mean no cached feed');
   // Manifest.
   ok(manifest.runtimeVersion === 'V8' && manifest.timeZone === 'America/Chicago', 'manifest: V8 and Chicago');
   ok(JSON.stringify(manifest.oauthScopes) === JSON.stringify([

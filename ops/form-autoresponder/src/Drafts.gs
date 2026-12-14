@@ -61,6 +61,10 @@ function draftFixtures_(list) {
 /**
  * An RFC 5322 message, base64url-encoded for the Gmail API:
  * multipart/mixed [ multipart/alternative [ text/plain, text/html ], text/calendar ... ].
+ * m: { to, fromName, from, replyTo, subject, text, html, attachments }. The caller picks the
+ * recipient and the whole subject; attachments may be empty (no calendar parts), and an empty
+ * replyTo leaves the Reply-To header out, as MailApp does. Used by the drafts here and by
+ * sendDeliveryCheck() (Diag.gs).
  */
 function buildRawMessage_(m) {
   var stamp = String(Date.now()) + String(Math.floor(Math.random() * 1e6));
@@ -69,8 +73,10 @@ function buildRawMessage_(m) {
   var lines = [
     'MIME-Version: 1.0',
     'To: ' + m.to,
-    'From: "' + m.fromName.replace(/["\\]/g, '') + '" <' + m.from + '>',
-    'Reply-To: ' + m.replyTo,
+    'From: "' + m.fromName.replace(/["\\]/g, '') + '" <' + m.from + '>'
+  ];
+  if (m.replyTo) lines.push('Reply-To: ' + m.replyTo);
+  lines.push(
     'Subject: ' + encodeHeaderWord_(m.subject),
     'Content-Type: multipart/mixed; boundary="' + mixed + '"',
     '',
@@ -88,7 +94,7 @@ function buildRawMessage_(m) {
     '',
     wrap76_(Utilities.base64Encode(m.html, Utilities.Charset.UTF_8)),
     '--' + alt + '--'
-  ];
+  );
   (m.attachments || []).forEach(function (blob) {
     var name = String(blob.getName()).replace(/["\\\r\n]/g, '');
     lines.push(

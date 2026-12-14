@@ -44,6 +44,8 @@ read, or the event is not in it, the email still goes out without the event card
 | `Triggers.gs` | `setup`, `installTriggers`, `removeTriggers`, `turnOff`, `status` |
 | `Tests.gs` | `sendSamplesToSelf` |
 | `Drafts.gs` | `draftFewSamples`, `draftAllSamples`: test emails as Gmail drafts (see "Testing with drafts") |
+| `Diag.gs` | `sendDeliveryCheck`: one confirmation sent five ways to one address (see "Delivery check") |
+| `Outreach.gs` | The one-off canvass outreach email (see "Canvass outreach"); no trigger calls it |
 | `Fixtures.gs` | Fictional sample submissions, one or more per email |
 | `Local.example.gs` | Template for `Local.gs` (form ids and the campaign address) |
 
@@ -104,6 +106,63 @@ recipient sees it (the editor reflows some styles). To see the real thing, send 
 yourself from the editor. Creating drafts needs the `gmail.compose` permission, the narrowest
 Gmail permission that can create a draft, plus the Advanced Gmail service in
 `appsscript.json`; that is why both are in the manifest.
+
+## Delivery check
+
+`sendDeliveryCheck()` (`Diag.gs`) is for a confirmation that Google accepted (it is in the
+Sent folder, no bounce) but that never showed up in the recipient's mailbox. It builds the
+sign-up confirmation for the next campaign canvass in the feed (both languages, bringing 1, the `.ics` attached) through
+the same code as a real submission and sends it **five times to `LOCAL_DIAG_TO` only**, the
+one address set in `Local.gs`, three seconds apart, changing one thing each time:
+
+| Subject starts with | How it is sent |
+|---|---|
+| `[Delivery check 1/5]` | MailApp, exactly as a real confirmation (display name, reply-to, `.ics`) |
+| `[Delivery check 2/5]` | MailApp, no attachment |
+| `[Delivery check 3/5]` | MailApp with the `.ics`, no display name (the mailbox's own name) |
+| `[Delivery check 4/5]` | Gmail API (raw message) with display name, reply-to and `.ics` |
+| `[Delivery check 5/5]` | Gmail API, no attachment |
+
+It ignores `ENABLED`, the per-form switches and `TEST_RECIPIENT`, writes nothing to the log
+sheet, and no trigger calls it. It stops before sending anything if `LOCAL_DIAG_TO` is empty,
+not one valid address, or the campaign account's own address, or if the feed or the `.ics`
+file cannot be read, or no campaign canvass is coming up. Pick it in the function menu, press Run,
+and read the execution log: one line per variant, `sent` or the error, plus the message id for
+4 and 5. The recipient is shown masked.
+
+Reading the result: check every folder (Inbox, Promotions, Spam, All Mail) of the recipient
+mailbox, and the campaign account's Sent folder. If only 2 and 5 arrive, the attachment is
+the cause. If 3 arrives and 1 does not, the display name is. If 4 and 5 arrive but 1 to 3 do
+not, it is something about MailApp itself. If none arrive while a hand-typed email does, it
+is the content (the email body or subject), not how it is sent. Clear `LOCAL_DIAG_TO` when
+done.
+
+## Canvass outreach
+
+`Outreach.gs` is a one-off email to everyone who filled in the canvass team form: canvass
+shifts are now on the website, with a sign-up link for each upcoming campaign canvass. Each
+person sees up to 12 shifts, each once: the soonest that fit the times they gave us, then the
+soonest others. The map button leads to the rest. English,
+Spanish or both, from their language answer. No calendar files, no SMS line in the footer
+(that form never asked for SMS consent). No trigger runs any of it. Run by hand, in this order:
+
+1. `outreachDraftSample()`: one draft of a fictional person, addressed to the campaign
+   mailbox itself, subject `[SAMPLE] ...`. Records nothing. Read it, then delete it.
+2. `outreachDraftAll()`: one draft per person (newest response per email address), addressed
+   to them. Nothing is sent. The execution log shows a table with masked addresses, the
+   language, the case (a: some shifts fit, b: times given but none fit, c: no times) and
+   the counts. Skipped rows show why.
+3. Review the table (and a few drafts in Gmail).
+4. `outreachSendDrafts()`: sends exactly those drafts, 2 seconds apart, and writes one log
+   sheet row each (form `canvass-outreach`). It can run **only once**: it marks
+   `OUTREACH_CANVASS_SENT` before the first send and refuses forever after.
+
+To back out before sending, run `outreachClearDrafts()`: it deletes only the drafts step 2
+made and forgets them, so step 2 can run again. Step 2 refuses while drafts are recorded.
+
+At most 25 people: above that, step 2 creates nothing and step 4 sends nothing. A draft
+freezes the shift list on the day it is made; if a shift passes before you send, redraft
+(clear, then step 2). Checks: `node ops/form-autoresponder/test/outreach.mjs [feed.json]`.
 
 ## Switches (Script Properties, read on every submission)
 

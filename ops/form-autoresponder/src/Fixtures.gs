@@ -234,7 +234,7 @@ var FIXTURES = [
     expect: { variant: 'C-MATCH', lang: 'en' },
     note: 'Language answer "English". Google "Other" text on Tuesday and Wednesday is quoted back as typed (escaped).' },
   { id: 'both-nomatch', form: 'canvass', now: FX_NOW_, sample: true,
-    answers: fxCanvass_({ mon: ['8:00 - 10:00 AM'], wed: ['8:00 - 10:00 AM', '10:00 - 12:00 PM', '6:00 - 8:00 PM'] }, 'No, I would not', 'Both'),
+    answers: fxCanvass_({ mon: ['8:00 - 10:00 AM'], wed: ['8:00 - 10:00 AM', '10:00 - 12:00 PM'] }, 'No, I would not', 'Both'),
     expect: { variant: 'C-NOMATCH', lang: 'both' },
     note: 'Language answer "Both": bilingual. Weekday mornings: no dated canvass fits.' },
   { id: 'notimes', form: 'canvass', now: FX_NOW_,

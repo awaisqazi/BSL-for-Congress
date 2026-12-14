@@ -4,22 +4,48 @@
  * to their no-card wording; a send never fails because of the feed.
  */
 
-var FEED_CACHE_KEY_ = 'feed_v1';
+var FEED_CACHE_KEY_ = 'feed_v2';
+var FEED_CHUNK_ = 45000; // characters per cache entry; CacheService allows 100 KB each
+
+/** The feed text in cache-sized pieces. */
+function feedChunks_(s) {
+  var out = [];
+  for (var i = 0; i < s.length; i += FEED_CHUNK_) out.push(s.slice(i, i + FEED_CHUNK_));
+  return out;
+}
+
+/** The cached feed, or null when any piece is missing. */
+function cachedFeed_(cache) {
+  try {
+    var n = Number(cache.get(FEED_CACHE_KEY_));
+    if (!n) return null;
+    var s = '';
+    for (var i = 0; i < n; i++) {
+      var part = cache.get(FEED_CACHE_KEY_ + '_' + i);
+      if (!part) return null;
+      s += part;
+    }
+    return JSON.parse(s);
+  } catch (e) {
+    return null;
+  }
+}
 
 function getFeed() {
   var cache = CacheService.getScriptCache();
-  var hit = cache.get(FEED_CACHE_KEY_);
-  if (hit) {
-    try { return JSON.parse(hit); } catch (e) { /* fetch again */ }
-  }
+  var hit = cachedFeed_(cache);
+  if (hit) return hit;
   try {
     var res = UrlFetchApp.fetch(APP.FEED_URL, { muteHttpExceptions: true, followRedirects: true });
     if (res.getResponseCode() !== 200) return null;
     var feed = JSON.parse(res.getContentText('UTF-8'));
     if (!feed || !feed.events) return null;
     var slim = slimFeed(feed, nowChicagoIso().slice(0, 10));
-    var s = JSON.stringify(slim);
-    if (s.length < 95000) cache.put(FEED_CACHE_KEY_, s, APP.FEED_CACHE_SECONDS);
+    try {
+      var parts = feedChunks_(JSON.stringify(slim));
+      parts.forEach(function (p, i) { cache.put(FEED_CACHE_KEY_ + '_' + i, p, APP.FEED_CACHE_SECONDS); });
+      cache.put(FEED_CACHE_KEY_, String(parts.length), APP.FEED_CACHE_SECONDS); // last, once the pieces are in
+    } catch (e) { /* not cached; the feed still works */ }
     return slim;
   } catch (e) {
     return null;

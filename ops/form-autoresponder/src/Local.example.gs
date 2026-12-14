@@ -14,3 +14,7 @@ var LOCAL_FORM_IDS = {
 
 // The campaign account that owns this project: replies and notices go here.
 var LOCAL_CAMPAIGN_ADDRESS = 'PASTE_CAMPAIGN_ADDRESS';
+
+// Optional. The one outside mailbox sendDeliveryCheck() (Diag.gs) sends its five test emails
+// to. Not the campaign account itself. Leave empty when not running the delivery check.
+var LOCAL_DIAG_TO = '';
