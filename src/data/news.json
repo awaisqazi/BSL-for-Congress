@@ -1,5 +1,48 @@
 [
   {
+    "slug": "2026-12-15-santa-25th-ward",
+    "date": "2026-12-13",
+    "kind": "event",
+    "title": {
+      "en": "Santa is making stops in the 25th Ward",
+      "es": "Santa anda de visita por el Distrito 25"
+    },
+    "summary": {
+      "en": "Santa and Byron are visiting neighborhood spots through Saturday, December 19, so come say hi and bring the family.",
+      "es": "Santa y Byron visitan negocios del barrio hasta el sábado 19 de diciembre: ven a saludar y trae a la familia."
+    },
+    "body": {
+      "en": [
+        "Santa is going around the 25th Ward with Byron this week, stopping at the places where neighbors already eat, shop and read. Come say hi and bring the whole family.",
+        "Tuesday, December 15: El Mezquite, 1756 W 18th St, at 3 PM, and Pilsen Community Books, 1531 W 18th St, at 5 PM. Wednesday, December 16: La Esperanza, 1864 S Blue Island Ave, at 3 PM, and Lacquer Room, 1215 W 18th St, at 5 PM. Thursday, December 17: Panadería Iramuco, 1339 W 18th St, at 3 PM, and La Minervha, 1401 W 18th St, at 5 PM.",
+        "Friday, December 18: Mole Village, 2302 S Blue Island Ave, at 3 PM, and the 25th Ward office, 2100 W Cermak Rd, at 5 PM. Saturday, December 19: Princess Dream Daycare, 2751 W Cermak Rd, at 10 AM, and Bien Perro Cafe, 3331 W 26th St, at noon.",
+        "Pick the stop closest to you and bring a neighbor. And when you have a couple of hours, knock doors with us."
+      ],
+      "es": [
+        "Esta semana Santa recorre el Distrito 25 con Byron y pasa por los lugares donde los vecinos ya comen, compran y leen. Ven a saludarlo y trae a toda la familia.",
+        "Martes 15 de diciembre: El Mezquite, 1756 W 18th St, a las 3 de la tarde, y Pilsen Community Books, 1531 W 18th St, a las 5 de la tarde. Miércoles 16 de diciembre: La Esperanza, 1864 S Blue Island Ave, a las 3 de la tarde, y Lacquer Room, 1215 W 18th St, a las 5 de la tarde. Jueves 17 de diciembre: Panadería Iramuco, 1339 W 18th St, a las 3 de la tarde, y La Minervha, 1401 W 18th St, a las 5 de la tarde.",
+        "Viernes 18 de diciembre: Mole Village, 2302 S Blue Island Ave, a las 3 de la tarde, y la Oficina del Distrito 25, 2100 W Cermak Rd, a las 5 de la tarde. Sábado 19 de diciembre: Princess Dream Daycare, 2751 W Cermak Rd, a las 10 de la mañana, y Bien Perro Cafe, 3331 W 26th St, al mediodía.",
+        "Escoge la parada que te quede más cerca y trae a un vecino. Y cuando tengas un par de horas, toca puertas con nosotros."
+      ]
+    },
+    "event": {
+      "start": "2026-12-15",
+      "end": "2026-12-19",
+      "location": {
+        "en": "Ten stops in the neighborhood",
+        "es": "Diez paradas en el barrio"
+      }
+    },
+    "source": {
+      "label": {
+        "en": "25th Ward office, Instagram",
+        "es": "Oficina del Distrito 25, Instagram"
+      },
+      "href": "https://www.instagram.com/25thwardoffice/"
+    },
+    "expires": "2026-12-19"
+  },
+  {
     "slug": "2026-11-24-mahmoud-khalil-chicago",
     "date": "2026-11-25",
     "kind": "news",

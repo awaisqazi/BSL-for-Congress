@@ -2050,5 +2050,823 @@
     "sponsor": "Chicago DSA",
     "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.b7d47c6d-c152-454b-bf10-3d21c110ab2e",
     "expires": "2027-01-09"
+  },
+  {
+    "id": "canvass-2027-01-10-ipo",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-10T12:00:00-06:00",
+    "end": "2027-01-10T15:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.363547ce-3eb9-489a-b976-3b0b11921e90",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.363547ce-3eb9-489a-b976-3b0b11921e90",
+    "expires": "2027-01-10"
+  },
+  {
+    "id": "canvass-2026-12-16-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-16T17:30:00-06:00",
+    "end": "2026-12-16T19:30:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.58eaff3d-c51f-4deb-89ea-059eb60c2dda",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.58eaff3d-c51f-4deb-89ea-059eb60c2dda",
+    "expires": "2026-12-16"
+  },
+  {
+    "id": "canvass-2026-12-19-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-19T11:00:00-06:00",
+    "end": "2026-12-19T14:00:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.a2ad14e9-2b49-467e-9c19-9d615f925e8f",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.a2ad14e9-2b49-467e-9c19-9d615f925e8f",
+    "expires": "2026-12-19"
+  },
+  {
+    "id": "canvass-2026-12-23-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-23T17:30:00-06:00",
+    "end": "2026-12-23T19:30:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.48d665ea-dced-4f1b-8226-e6d300f178fc",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.48d665ea-dced-4f1b-8226-e6d300f178fc",
+    "expires": "2026-12-23"
+  },
+  {
+    "id": "canvass-2026-12-26-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-26T11:00:00-06:00",
+    "end": "2026-12-26T14:00:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.c098a7cf-1b73-41a6-8011-8a022b1818c5",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.c098a7cf-1b73-41a6-8011-8a022b1818c5",
+    "expires": "2026-12-26"
+  },
+  {
+    "id": "canvass-2026-12-30-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-30T17:30:00-06:00",
+    "end": "2026-12-30T19:30:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.c74b1f58-63eb-48ee-8426-bcc98f5e7047",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.c74b1f58-63eb-48ee-8426-bcc98f5e7047",
+    "expires": "2026-12-30"
+  },
+  {
+    "id": "canvass-2027-01-02-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-02T11:00:00-06:00",
+    "end": "2027-01-02T14:00:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.1b87f5c6-7b7e-4d6b-aa13-86e8c047847f",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.1b87f5c6-7b7e-4d6b-aa13-86e8c047847f",
+    "expires": "2027-01-02"
+  },
+  {
+    "id": "canvass-2027-01-06-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-06T17:30:00-06:00",
+    "end": "2027-01-06T19:30:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.a9d3cb33-446e-486a-86cb-bccc61d946f0",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.a9d3cb33-446e-486a-86cb-bccc61d946f0",
+    "expires": "2027-01-06"
+  },
+  {
+    "id": "canvass-2027-01-09-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-09T11:00:00-06:00",
+    "end": "2027-01-09T14:00:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.48bae7de-c3a8-497c-bfb8-2ba9b8cb8667",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.48bae7de-c3a8-497c-bfb8-2ba9b8cb8667",
+    "expires": "2027-01-09"
+  },
+  {
+    "id": "canvass-2027-01-13-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-13T17:30:00-06:00",
+    "end": "2027-01-13T19:30:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.c0c44f97-b565-4177-bfdc-d02a189e968c",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.c0c44f97-b565-4177-bfdc-d02a189e968c",
+    "expires": "2027-01-13"
+  },
+  {
+    "id": "canvass-2026-12-15-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-15T17:30:00-06:00",
+    "end": "2026-12-15T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155971",
+    "expires": "2026-12-15"
+  },
+  {
+    "id": "canvass-2026-12-17-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-17T17:30:00-06:00",
+    "end": "2026-12-17T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155975",
+    "expires": "2026-12-17"
+  },
+  {
+    "id": "canvass-2026-12-19-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-19T11:00:00-06:00",
+    "end": "2026-12-19T15:00:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/saturday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-153386",
+    "expires": "2026-12-19"
+  },
+  {
+    "id": "canvass-2026-12-22-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-22T17:30:00-06:00",
+    "end": "2026-12-22T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155973",
+    "expires": "2026-12-22"
+  },
+  {
+    "id": "canvass-2026-12-29-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-29T17:30:00-06:00",
+    "end": "2026-12-29T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155974",
+    "expires": "2026-12-29"
+  },
+  {
+    "id": "canvass-2027-01-02-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-02T11:00:00-06:00",
+    "end": "2027-01-02T15:00:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/saturday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-153388",
+    "expires": "2027-01-02"
+  },
+  {
+    "id": "canvass-2027-01-05-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-05T17:30:00-06:00",
+    "end": "2027-01-05T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155978",
+    "expires": "2027-01-05"
+  },
+  {
+    "id": "canvass-2027-01-07-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-07T17:30:00-06:00",
+    "end": "2027-01-07T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155985",
+    "expires": "2027-01-07"
+  },
+  {
+    "id": "canvass-2027-01-09-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-09T11:00:00-06:00",
+    "end": "2027-01-09T15:00:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/saturday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-160055",
+    "expires": "2027-01-09"
+  },
+  {
+    "id": "canvass-2027-01-12-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-12T17:30:00-06:00",
+    "end": "2027-01-12T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155979",
+    "expires": "2027-01-12"
+  },
+  {
+    "id": "canvass-2027-01-14-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-14T17:30:00-06:00",
+    "end": "2027-01-14T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155986",
+    "expires": "2027-01-14"
+  },
+  {
+    "id": "canvass-2026-12-19-sweet-bean",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Raheem Uqdah",
+      "es": "Caminata por Raheem Uqdah"
+    },
+    "line": {
+      "en": "Knock doors for Raheem Uqdah, 3rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Raheem Uqdah, Distrito 3, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-19T13:00:00-06:00",
+    "end": "2026-12-19T16:00:00-06:00",
+    "location": "Sweet Bean",
+    "address": "1152 S Wabash Ave, Chicago",
+    "geo": {
+      "lat": 41.86842,
+      "lng": -87.62592
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.cdecdf0f-523f-4382-9a78-c1486e39e228",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Friends of Raheem Uqdah",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.cdecdf0f-523f-4382-9a78-c1486e39e228",
+    "expires": "2026-12-19"
+  },
+  {
+    "id": "canvass-2026-12-20-sweet-bean",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Raheem Uqdah",
+      "es": "Caminata por Raheem Uqdah"
+    },
+    "line": {
+      "en": "Knock doors for Raheem Uqdah, 3rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Raheem Uqdah, Distrito 3, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-20T13:00:00-06:00",
+    "end": "2026-12-20T16:00:00-06:00",
+    "location": "Sweet Bean",
+    "address": "1152 S Wabash Ave, Chicago",
+    "geo": {
+      "lat": 41.86842,
+      "lng": -87.62592
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.26620fc9-41d0-4ccb-a587-b4330cbde7b5",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Friends of Raheem Uqdah",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.26620fc9-41d0-4ccb-a587-b4330cbde7b5",
+    "expires": "2026-12-20"
+  },
+  {
+    "id": "canvass-2026-12-27-sweet-bean",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Raheem Uqdah",
+      "es": "Caminata por Raheem Uqdah"
+    },
+    "line": {
+      "en": "Knock doors for Raheem Uqdah, 3rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Raheem Uqdah, Distrito 3, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-27T13:00:00-06:00",
+    "end": "2026-12-27T16:00:00-06:00",
+    "location": "Sweet Bean",
+    "address": "1152 S Wabash Ave, Chicago",
+    "geo": {
+      "lat": 41.86842,
+      "lng": -87.62592
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.291b36c0-d93f-432c-b405-287a03acd844",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Friends of Raheem Uqdah",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.291b36c0-d93f-432c-b405-287a03acd844",
+    "expires": "2026-12-27"
+  },
+  {
+    "id": "canvass-2026-12-19-11-degrees-north",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Kalen Luciano",
+      "es": "Caminata por Kalen Luciano"
+    },
+    "line": {
+      "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-19T13:00:00-06:00",
+    "end": "2026-12-19T16:00:00-06:00",
+    "location": "11 Degrees North",
+    "address": "824 W Belmont Ave, Chicago",
+    "geo": {
+      "lat": 41.94003,
+      "lng": -87.65018
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.906bddee-09eb-4f48-942c-39581a4f939f",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Red Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.906bddee-09eb-4f48-942c-39581a4f939f",
+    "expires": "2026-12-19"
+  },
+  {
+    "id": "canvass-2026-12-20-pedestrian-coffee",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Kalen Luciano",
+      "es": "Caminata por Kalen Luciano"
+    },
+    "line": {
+      "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2026-12-20T13:00:00-06:00",
+    "end": "2026-12-20T16:00:00-06:00",
+    "location": "Pedestrian Coffee",
+    "address": "939 W Belmont Ave, Chicago",
+    "geo": {
+      "lat": 41.93987,
+      "lng": -87.65312
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.bba0f9d7-148b-4a53-83f3-7a07f4be90fd",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Red Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.bba0f9d7-148b-4a53-83f3-7a07f4be90fd",
+    "expires": "2026-12-20"
+  },
+  {
+    "id": "meetup-2026-12-18-santa-ward-office",
+    "kind": "meetup",
+    "title": {
+      "en": "Santa at the 25th Ward office",
+      "es": "Santa en la Oficina del Distrito 25"
+    },
+    "line": {
+      "en": "Come say hi to Santa with Byron, and bring the whole family.",
+      "es": "Ven a saludar a Santa con Byron y trae a toda la familia."
+    },
+    "start": "2026-12-18T17:00:00-06:00",
+    "end": null,
+    "location": {
+      "en": "25th Ward office",
+      "es": "Oficina del Distrito 25"
+    },
+    "address": "2100 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67837
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Tell us you're coming",
+      "es": "Avísanos que vienes"
+    },
+    "sponsor": "25th Ward Office",
+    "source": "https://www.instagram.com/25thwardoffice/p/Dg5dqYGPrfK/",
+    "expires": "2026-12-18"
+  },
+  {
+    "id": "meetup-2026-12-21-mobile-dmv",
+    "kind": "meetup",
+    "title": {
+      "en": "Mobile DMV",
+      "es": "DMV móvil"
+    },
+    "line": {
+      "en": "REAL IDs, license renewals and plate stickers. You need an appointment: call the 25th Ward office at 773-523-4100.",
+      "es": "REAL ID, renovación de licencias y calcomanías de placas. Se necesita cita: llama a la Oficina del Distrito 25 al 773-523-4100."
+    },
+    "start": "2026-12-21T10:00:00-06:00",
+    "end": "2026-12-21T14:00:00-06:00",
+    "location": {
+      "en": "25th Ward office",
+      "es": "Oficina del Distrito 25"
+    },
+    "address": "2100 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67837
+    },
+    "rsvp": "https://www.instagram.com/25thwardoffice/p/DgyL116ve8B/",
+    "action": {
+      "en": "How to get an appointment",
+      "es": "Cómo sacar tu cita"
+    },
+    "sponsor": "25th Ward Office",
+    "source": "https://www.instagram.com/25thwardoffice/p/DgyL116ve8B/",
+    "expires": "2026-12-21"
   }
 ]
