@@ -12,5 +12,7 @@ export default defineConfig({
     // Short links printed on Springfield Lobby Day graphics (EN and ES).
     '/springfield': '/lobbyday/',
     '/cabildeo': '/lobbyday/',
+    // Short link printed on donate graphics.
+    '/donate': 'https://secure.actblue.com/donate/byron-sigcho-1',
   },
 });
