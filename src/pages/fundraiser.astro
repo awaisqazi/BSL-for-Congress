@@ -1,12 +1,14 @@
 ---
-// /fundraiser/: the shareable page for the Nov 12, 2026 hybrid fundraiser (in person or on Zoom),
+// /fundraiser/: the shareable short link for the campaign's current fundraiser,
 // with its own link share card (public/images/og-fundraiser.jpg).
-// Facts and copy: events/virtual-fundraiser-2026-11-12/BRIEF.md and existing
-// campaign copy in src/i18n (promise, platform, upnext, meet, hero).
+// Today: Thu Jan 14, 2027, 5 to 8 PM at Marina Bay, 2121 S Lumber St. Facts:
+// the ActBlue page (secure.actblue.com/donate/byronjan) and the campaign's
+// invitation text; the rest is existing campaign copy in src/i18n (promise,
+// platform, upnext, meet, hero). Earlier: the Nov 12, 2026 hybrid fundraiser.
 // The hero is the shared poster component (FundraiserPoster, variant "page"):
-// RSVP to ActBlue, calendar links, countdown, and the "has passed" line after
+// Contribute on ActBlue, calendar links, countdown, and the "has passed" line after
 // the event day. Below it, "Why join us": four reasons from existing site copy.
-// Its RSVP button follows the same expiry (build and browser).
+// Its Contribute button follows the same expiry (build and browser).
 // The paid-for line and the State Board notice are in the Footer on every page.
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
@@ -14,17 +16,17 @@ import Footer from '../components/Footer.astro';
 import FundraiserPoster from '../components/FundraiserPoster.astro';
 import { all, todayChicago } from '../data/events.js';
 
-const EVENT_ID = 'meetup-2026-11-12-virtual-fundraiser';
+const EVENT_ID = 'meetup-2027-01-14-marina-bay-fundraiser';
 const ev = all.find((e) => e.id === EVENT_ID);
 const live = Boolean(ev && ev.rsvp && ev.expires && ev.expires >= todayChicago());
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Layout
-  title="Back Byron From Anywhere: Hybrid Fundraiser, Nov 12 | Byron Sigcho-Lopez"
-  description="Thursday, November 12 at 6 PM CT. In person at the Chicago Liberation Center, 2712 W Cermak Rd, or on Zoom (7 PM ET, 5 PM MT, 4 PM PT). Tickets from $25, solidarity tickets available."
+  title="Fundraiser at Marina Bay, Jan 14 | Byron Sigcho-Lopez"
+  description="Thursday, January 14, 5 to 8 PM at Marina Bay, 2121 S Lumber St, Chicago. Help re-elect a champion for the people. Parking available."
   image="/images/og-fundraiser.jpg"
-  imageAlt="Back Byron From Anywhere. Hybrid fundraiser, in person and on Zoom, Thursday, November 12."
+  imageAlt="A Champion for the People. Fundraiser, Thursday, January 14, 5 to 8 PM, Marina Bay, 2121 S Lumber St."
   promo={false}
 >
   <Navbar />
@@ -40,7 +42,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <span class="why-num" aria-hidden="true">1</span>
             <h3 class="why-title" data-i18n="fundraiser.why1_title">No developer money. No corporate PACs.</h3>
             <p data-i18n="promise.k1_desc">Not one dollar since 2015. Byron has upheld that commitment every year in office, and he has pushed for publicly financed elections so no alderman has to depend on that money.</p>
-            <p class="why-strong" data-i18n="fundraiser.why1_body">This campaign runs on neighbors like you. Tickets from $25. Solidarity tickets are available too.</p>
+            <p class="why-strong" data-i18n="fundraiser.why1_body">This campaign runs on neighbors like you. Give what you can, any amount.</p>
           </li>
 
           <li class="why-card animate-in anim-pin" style="--tilt: 0.8deg; --reveal-delay: 0.1s">
@@ -63,11 +65,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
           <li class="why-card why-card-go animate-in anim-pin" style="--tilt: 1deg; --reveal-delay: 0.3s">
             <span class="why-num" aria-hidden="true">4</span>
-            <h3 class="why-title" data-i18n="fundraiser.why4_title">Join from anywhere</h3>
-            <p data-i18n="fundraiser.why4_body">Come in person to the Chicago Liberation Center, 2712 W Cermak Rd, or join on Zoom in your time zone, wherever you live: 7 PM ET, 6 PM CT, 5 PM MT, 4 PM PT.</p>
+            <h3 class="why-title" data-i18n="fundraiser.why4_title">See you at Marina Bay</h3>
+            <p data-i18n="fundraiser.why4_body">Thursday, January 14, 5 to 8 PM, at 2121 S Lumber St. You can also come in through the 88 Marketplace entrance at 2105 S Jefferson St. Parking is available.</p>
             {live && ev && (
               <a class="btn btn-orange why-cta" href={ev.rsvp} target="_blank" rel="noopener noreferrer" data-why-live>
-                <span data-i18n="promo.cta">RSVP</span>
+                <span data-i18n="promo.cta">Contribute</span>
                 <span class="why-sr" data-i18n="promo.new_tab">(opens in a new tab)</span>
               </a>
             )}
@@ -81,7 +83,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   {live && ev && (
     <script is:inline define:vars={{ EXPIRES: ev.expires }}>
-      // The second RSVP goes with the first, the morning after (Chicago time).
+      // The second button goes with the first, the morning after (Chicago time).
       (function () {
         var today = '';
         try {

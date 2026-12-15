@@ -812,5 +812,55 @@
       "href": "https://docs.google.com/forms/d/e/1FAIpQLSduq6GJUMgqyfdRicBZ2Ovgatj63o-hMDKqTizlw7fW2QZQow/viewform"
     },
     "expires": "2026-12-02"
+  },
+  {
+    "slug": "2027-01-14-fundraiser-marina-bay",
+    "date": "2026-12-14",
+    "kind": "event",
+    "title": {
+      "en": "Fundraiser at Marina Bay, Thursday January 14",
+      "es": "Recaudación en Marina Bay, jueves 14 de enero"
+    },
+    "summary": {
+      "en": "Join us from 5 to 8 PM at Marina Bay, 2121 S Lumber St, to help re-elect a champion for the people.",
+      "es": "Acompáñanos de 5 a 8 PM en Marina Bay, 2121 S Lumber St, para ayudar a reelegir a un defensor del pueblo."
+    },
+    "body": {
+      "en": [
+        "Byron is running for re-election, and on Thursday, January 14, from 5 to 8 PM, we are getting together at the Marina Bay restaurant in the 25th Ward to help re-elect a champion for the people.",
+        "We will talk about the state of the race, and how we fight the billionaires to re-elect Byron Sigcho-Lopez to the Chicago City Council.",
+        "Marina Bay is at 2121 S Lumber St. You can also get there from inside the 88 Marketplace entrance at 2105 S Jefferson St. Parking is available.",
+        "Contribute online through the button below. To make a contribution by mail, call 773-559-8246."
+      ],
+      "es": [
+        "Byron se postula para la reelección, y el jueves 14 de enero, de 5 a 8 PM, nos reunimos en el restaurante Marina Bay, en el Distrito 25, para ayudar a reelegir a un defensor del pueblo.",
+        "Hablaremos sobre el estado de la contienda y sobre cómo lucharemos contra los multimillonarios para reelegir a Byron Sigcho-Lopez al Concejo Municipal de Chicago.",
+        "Marina Bay está en 2121 S Lumber St. También se puede llegar desde el interior de 88 Marketplace, por la entrada de 2105 S Jefferson St. Hay estacionamiento.",
+        "Haz tu aporte en línea con el botón de abajo. Para contribuir por correo, llama al 773-559-8246."
+      ]
+    },
+    "event": {
+      "start": "2027-01-14T17:00:00-06:00",
+      "end": "2027-01-14T20:00:00-06:00",
+      "location": "Marina Bay, 2121 S Lumber St",
+      "rsvp": "https://secure.actblue.com/donate/byronjan"
+    },
+    "links": [
+      {
+        "label": {
+          "en": "See the details",
+          "es": "Mira los detalles"
+        },
+        "href": "/fundraiser/"
+      }
+    ],
+    "source": {
+      "label": {
+        "en": "The campaign's ActBlue page",
+        "es": "La página de ActBlue de la campaña"
+      },
+      "href": "https://secure.actblue.com/donate/byronjan"
+    },
+    "expires": "2027-01-14"
   }
 ]

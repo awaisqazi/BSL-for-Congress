@@ -1,18 +1,16 @@
 ---
-// Sitewide announcement bar for the Chicago Socialist Program Launch, Fri Dec
-// 4, 2026 (hosted by the Party for Socialism and Liberation; our campaign will
-// be there). Layout.astro mounts it at the very top of <body> on every public
-// page (not /links, /fundraiser, /genz, /rsvp or /lobbyday, which pass
-// promo={false}; /admin/ does not use Layout).
+// Sitewide announcement bar for the campaign fundraiser, Thu Jan 14, 2027,
+// 5 to 8 PM at Marina Bay, 2121 S Lumber St. Layout.astro mounts it at the very
+// top of <body> on every public page (not /links, /fundraiser, /genz, /rsvp or
+// /lobbyday, which pass promo={false}; /admin/ does not use Layout).
 //
-// Dressed in the event flyer's language: the flyer's red field, Chicago
-// six-point stars, the label in white heavy condensed caps (Anton, used only
-// here and in SocialistProgramLaunch.astro), a white pill button in red.
+// Dressed like the fundraiser poster (FundraiserPoster.astro): navy field,
+// orange star, the label in the display face, an orange pill button.
 //
-// Single source of truth: the events.json entry below (date, start, end,
-// ticket link). "Get tickets" opens the entry's rsvp (Eventbrite) in a new
-// tab. If the entry is removed, or the build runs after the event has ended
-// (its `end`, or its `start` when it has no end), nothing renders. In the
+// Single source of truth: the events.json entry below (date, start, end).
+// "Join us" goes to the short link /fundraiser/, where the Contribute button
+// opens ActBlue. If the entry is removed, or the build runs after the event has
+// ended (its `end`, or its `start` when it has no end), nothing renders. In the
 // browser, the inline script takes the bar down at that same instant (an
 // absolute time, so the visitor's time zone does not matter) and for anyone
 // who dismissed it, before first paint so it never flashes. `data-expires`
@@ -26,36 +24,37 @@
 // --promo-h. Once the reader scrolls, the bar tucks up and the nav slides to
 // top 0, so the fixed chrome below the fold is exactly what it was before.
 //
-// Strings: socprog.bar_*, promo.new_tab and promo.close in src/i18n/en.json
-// and es.json (English baked in here).
+// Strings: promo.label, promo.date, promo.time, promo.where, promo.join and
+// promo.close in src/i18n/en.json and es.json (English baked in here).
 import { all, stamp, timeRange, todayChicago } from '../data/events.js';
 import en from '../i18n/en.json';
 import es from '../i18n/es.json';
 
-const EVENT_ID = 'meetup-2026-12-04-chicago-socialist-program-launch';
-const STORAGE_KEY = 'bsl-promo-socprog-2026-12-04';
+const EVENT_ID = 'meetup-2027-01-14-marina-bay-fundraiser';
+const STORAGE_KEY = 'bsl-promo-fundraiser-2027-01-14';
 
 const ev = all.find((e) => e.id === EVENT_ID);
 // Up until the event is over: its end, or its start when it has no end.
 const until = ev ? ev.end || ev.start : null;
-const live = Boolean(ev && ev.rsvp && ev.expires && ev.expires >= todayChicago() && Date.now() < new Date(until).getTime());
+const live = Boolean(ev && ev.expires && ev.expires >= todayChicago() && Date.now() < new Date(until).getTime());
 
 // Guard: the baked date and start time must match the entry, so a moved event
 // fails the build instead of showing the wrong day or hour.
 if (live) {
   const s = { en: stamp(ev, 'en'), es: stamp(ev, 'es') };
-  const time = timeRange({ start: ev.start }, 'en'); // "6:30 PM"
   const flat = (x) => x.toLowerCase().replace(/,/g, '');
   const ok =
-    en.socprog.bar_date === `${s.en.weekday}, ${s.en.day}` &&
-    flat(es.socprog.bar_date) === flat(`${s.es.weekday} ${s.es.day}`) &&
-    Boolean(time) &&
-    en.socprog.bar_time === time &&
-    es.socprog.bar_time === time;
-  if (!ok) throw new Error(`PromoBanner: socprog.bar_date / socprog.bar_time in the i18n files no longer match events.json entry ${EVENT_ID}`);
+    en.promo.date === `${s.en.weekday}, ${s.en.day}` &&
+    flat(es.promo.date) === flat(`${s.es.weekday} ${s.es.day}`) &&
+    Boolean(timeRange(ev, 'en')) &&
+    en.promo.time === timeRange(ev, 'en') &&
+    es.promo.time === timeRange(ev, 'es');
+  if (!ok) throw new Error(`PromoBanner: promo.date / promo.time in the i18n files no longer match events.json entry ${EVENT_ID}`);
 }
 
-const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23.5 9.65 16.07 2.04 17.75 7.3 12 2.04 6.25 9.65 7.93Z';
+// Five-point star, as in the campaign logo.
+const STAR = 'M12 1.5l3.09 6.97 7.41.64-5.62 4.88 1.68 7.26L12 17.4l-6.56 3.85 1.68-7.26L1.5 9.11l7.41-.64z';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 {live && (
@@ -64,17 +63,15 @@ const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23
       <div class="promo-inner">
         <p class="promo-info">
           <span class="promo-stars" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24"><path d={STAR} fill="currentColor" /></svg>
-            <svg width="14" height="14" viewBox="0 0 24 24"><path d={STAR} fill="currentColor" /></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d={STAR} fill="currentColor" /></svg>
           </span>
           <span class="promo-text">
-            <strong class="promo-label" id="bsl-promo-label" data-i18n="socprog.bar_label">Chicago Socialist Program Launch</strong>
-            <span class="promo-meta"><span data-i18n="socprog.bar_date">Fri, Dec 4</span><svg class="promo-sep" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg><span data-i18n="socprog.bar_time">6:30 PM</span></span>
+            <strong class="promo-label" id="bsl-promo-label" data-i18n="promo.label">Fundraiser</strong>
+            <span class="promo-meta"><span data-i18n="promo.date">Thu, Jan 14</span><svg class="promo-sep" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg><span data-i18n="promo.time">5 to 8 PM</span><svg class="promo-sep promo-sep-where" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg><span class="promo-where" data-i18n="promo.where">Marina Bay</span></span>
           </span>
         </p>
-        <a class="promo-cta" href={ev.rsvp} target="_blank" rel="noopener noreferrer">
-          <span data-i18n="socprog.bar_cta">Get tickets</span>
-          <span class="promo-sr" data-i18n="promo.new_tab">(opens in a new tab)</span>
+        <a class="promo-cta" href={`${base}/fundraiser/`}>
+          <span data-i18n="promo.join">Join us</span>
         </a>
         <button type="button" class="promo-close" data-promo-close>
           <span class="promo-sr" data-i18n="promo.close">Hide this announcement</span>
@@ -188,11 +185,9 @@ const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23
 </style>
 
 <style>
-  /* Component-local flyer colors (the site palette has no red on purpose). */
+  /* The fundraiser poster's navy (FundraiserPoster.astro --fp-navy). */
   .promo {
-    --sp-red: #d61213; /* sampled from the flyer's field */
-    --sp-red-deep: #b30d0f;
-    --sp-red-ink: #c00f11; /* red type on white: 6.3:1 */
+    --fp-navy: #142749;
     position: relative;
     height: var(--promo-h, 50px);
     transition: height var(--duration-normal) var(--ease-default);
@@ -211,9 +206,9 @@ const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23
     z-index: 9998; /* level with the navbar; under the drawer and petition modal (9999) */
     overflow: hidden;
     color: var(--white);
-    background: var(--sp-red);
-    border-bottom: 3px solid var(--white);
-    box-shadow: 0 2px 12px rgba(120, 8, 10, 0.3);
+    background: var(--fp-navy);
+    border-bottom: 3px solid var(--orange);
+    box-shadow: 0 2px 12px rgba(10, 20, 40, 0.3);
     animation: promo-in 0.5s var(--ease-default) 0.05s backwards;
     transition: transform var(--duration-normal) var(--ease-default);
   }
@@ -253,7 +248,7 @@ const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23
   .promo-stars {
     flex: none;
     display: inline-flex;
-    gap: 3px;
+    color: var(--orange);
   }
 
   /* Desktop: label and meta on one line, like the flyer's headline row. */
@@ -268,9 +263,9 @@ const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23
   }
 
   .promo-label {
-    font-family: 'Anton', 'Outfit', system-ui, sans-serif;
-    font-size: 19px;
-    font-weight: 400; /* Anton has one (heavy) weight */
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.02em;
     line-height: 1.1;
@@ -288,6 +283,7 @@ const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23
 
   .promo-sep {
     margin: 0 7px;
+    color: var(--orange);
   }
 
   .promo-cta {
@@ -297,24 +293,24 @@ const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23
     justify-content: center;
     min-height: 36px;
     padding: 6px 20px;
-    font-family: 'Anton', 'Outfit', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: 15px;
-    font-weight: 400;
+    font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     line-height: 1.1;
     white-space: nowrap;
-    color: var(--sp-red-ink);
-    background: var(--white);
+    color: var(--fp-navy); /* navy on orange: 5.6:1 */
+    background: var(--orange);
     border-radius: 999px;
-    box-shadow: 0 2px 0 var(--sp-red-deep);
+    box-shadow: 0 2px 0 #0b1830;
     transition: background var(--duration-fast) var(--ease-default), translate var(--duration-fast) var(--ease-default), box-shadow var(--duration-fast) var(--ease-default);
   }
 
   .promo-cta:hover {
-    background: var(--cream-light);
+    background: var(--orange-light);
     translate: 0 -1px;
-    box-shadow: 0 3px 0 var(--sp-red-deep);
+    box-shadow: 0 3px 0 #0b1830;
   }
 
   .promo-cta:focus-visible,
@@ -399,7 +395,9 @@ const STAR = 'M12 .5 14.35 7.93 21.96 6.25 16.7 12 21.96 17.75 14.35 16.07 12 23
       column-gap: 8px;
     }
 
-    .promo-stars {
+    .promo-stars,
+    .promo-sep-where,
+    .promo-where {
       display: none;
     }
 

@@ -11,6 +11,10 @@ const host = Astro.site ? Astro.site.host : "sigchofor25.com";
 // start and expiry come from its events.json entry; it stops rendering once the Chicago date is past.
 const lobby = allEvents.find((e) => e.id === "meetup-2026-12-02-springfield-lobby-day");
 const showLobby = Boolean(lobby && lobby.rsvp && lobby.expires >= todayChicago());
+// Featured strip for the Jan 14 fundraiser at Marina Bay: leads to /fundraiser/;
+// start and expiry come from its events.json entry; it stops rendering once the Chicago date is past.
+const fundraiser = allEvents.find((e) => e.id === "meetup-2027-01-14-marina-bay-fundraiser");
+const showFundraiser = Boolean(fundraiser && fundraiser.expires >= todayChicago());
 // Featured strip for the shift on the flyer in circulation ("RSVP: link in
 // bio"): leads to its sign-up page, /rsvp/. Which shift: src/data/featured.js.
 // Every word comes from its events.json entry, both languages; it comes down
@@ -92,6 +96,17 @@ const knockSub = (lang) =>
       <!-- Primary Links: taped flyer strips. The body ask first (volunteer,
            canvass, Ward Night), then Donate, then the reading. -->
       <div class="links-list">
+        {showFundraiser && fundraiser && (
+          <a href={`${base}/fundraiser/`} class="link-strip link-strip-featured animate-in anim-pin" style="--tilt: 0.4deg" target="_blank" rel="noopener" data-expires={fundraiser.expires}>
+            <span class="link-feat-stamp" data-i18n="linkspage.fundraiser_stamp">Jan 14</span>
+            <span class="link-text link-feat-text">
+              <span class="link-feat-cd"><Countdown start={fundraiser.start} variant="strip" delay={0.9} /></span>
+              <span class="link-feat-main" data-i18n="linkspage.fundraiser_main">Fundraiser at Marina Bay</span>
+              <span class="link-feat-sub" data-i18n="linkspage.fundraiser_sub">Thu, Jan 14 · 5 to 8 PM · 2121 S Lumber St</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        )}
         {showKnock && knock && (
           <a href={`${base}/rsvp/`} class="link-strip link-strip-featured animate-in anim-pin" style="--tilt: -0.4deg" target="_blank" rel="noopener" data-expires={knock.expires}>
             <span class="link-feat-stamp"><span data-lang="en">{stamp(knock, "en").day}</span><span data-lang="es" hidden>{stamp(knock, "es").day}</span></span>
@@ -114,7 +129,7 @@ const knockSub = (lang) =>
             <span class="link-arrow" aria-hidden="true">→</span>
           </a>
         )}
-        {(showLobby || showKnock) && (
+        {(showFundraiser || showLobby || showKnock) && (
           <script is:inline>
             // Dated strips (data-expires) come down the morning after, even if
             // nobody redeploys. Separate from the calendar script so neither can break the other.

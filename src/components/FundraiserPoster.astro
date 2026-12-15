@@ -1,5 +1,8 @@
 ---
-// The Nov 12, 2026 hybrid fundraiser (in person or on Zoom) in the poster's look
+// The campaign fundraiser on the shareable short link /fundraiser/. Today: Thu
+// Jan 14, 2027, 5 to 8 PM at Marina Bay, 2121 S Lumber St (ActBlue page byronjan).
+// For the next one, point EVENT_ID at its events.json entry and update the
+// fundraiser.* / promo.* strings. Drawn in the Nov 12, 2026 poster's look
 // (events/virtual-fundraiser-2026-11-12/graphics/feed.png): navy field with a
 // faint sun-ring pattern and a slanted lower edge, the taped and tilted print,
 // the orange dashed stamp, and the varsity headline with stepped extrudes.
@@ -7,8 +10,8 @@
 //   variant="home": the home page feature under the Hero. Its one button goes
 //     to /fundraiser/. Past the event day it renders nothing (build) and
 //     removes itself (browser, the morning after, Chicago time).
-//   variant="page": the hero of /fundraiser/. The big RSVP opens ActBlue in a
-//     new tab, with the calendar links; past the event day those go and the
+//   variant="page": the hero of /fundraiser/. The big Contribute button opens
+//     ActBlue in a new tab, with the calendar links; past the event day those go and the
 //     "has passed" line shows instead.
 // Facts come from the events.json entry (RSVP URL, start, expiry). Strings:
 // promo.*, fundraiser.* in src/i18n/en.json and es.json, English baked in.
@@ -16,14 +19,13 @@
 // on load. Without the script, or under reduced motion, everything is static
 // and complete.
 import { all, icsPath, mapHref, startDate, todayChicago } from '../data/events.js';
-import TimeChips from './TimeChips.astro';
 import Countdown from './Countdown.astro';
 
 interface Props {
   variant?: 'home' | 'page';
 }
 const { variant = 'home' } = Astro.props;
-const EVENT_ID = 'meetup-2026-11-12-virtual-fundraiser';
+const EVENT_ID = 'meetup-2027-01-14-marina-bay-fundraiser';
 const ev = all.find((e) => e.id === EVENT_ID);
 const live = Boolean(ev && ev.rsvp && ev.expires && ev.expires >= todayChicago());
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -45,7 +47,7 @@ const map = ev ? mapHref(ev) : null;
   >
     <div class="fp-field">
       <div class="fp-grid container-wide">
-        <p class="fp-stamp fp-a fp-a-stamp"><span class="fp-stamp-in" data-i18n="promo.label">Hybrid Fundraiser</span></p>
+        <p class="fp-stamp fp-a fp-a-stamp"><span class="fp-stamp-in" data-i18n="promo.label">Fundraiser</span></p>
 
         <figure class="fp-print fp-a fp-a-print">
           <span class="fp-tape" aria-hidden="true"></span>
@@ -64,8 +66,8 @@ const map = ev ? mapHref(ev) : null;
 
         <div class="fp-headwrap">
           <Head class="fp-head" id={headId}>
-            <span class="fp-l fp-l1 fp-a fp-a-l1" data-i18n="fundraiser.head_l1">Back Byron</span>
-            <span class="fp-l fp-l2 fp-a fp-a-l2" data-i18n="fundraiser.head_l2">From Anywhere</span>
+            <span class="fp-l fp-l1 fp-a fp-a-l1" data-i18n="fundraiser.head_l1">A Champion</span>
+            <span class="fp-l fp-l2 fp-a fp-a-l2" data-i18n="fundraiser.head_l2">For the People</span>
           </Head>
         </div>
 
@@ -77,37 +79,33 @@ const map = ev ? mapHref(ev) : null;
           </ul>
 
           <p class="fp-when">
-            {ev && <time class="fp-date" datetime={startDate(ev)} data-i18n="fundraiser.date_long">Thursday, November 12</time>}
+            {ev && <time class="fp-date" datetime={startDate(ev)} data-i18n="fundraiser.date_long">Thursday, January 14</time>}
             {live && ev && <Countdown start={ev.start} variant="bar" delay={isPage ? 1.2 : 0} />}
           </p>
 
           {live && ev && (
             <div class="fp-live" data-fp-live>
-              <div class="fp-chips">
-                <TimeChips variant="page" start={isPage ? 1 : 0.15} />
-              </div>
-              <p class="fp-info">
-                <span data-i18n="fundraiser.where">In person or on Zoom</span><span class="fp-dot" aria-hidden="true">·</span><span data-i18n="fundraiser.price">Tickets from $25</span>
-              </p>
+              <p class="fp-time" data-i18n="fundraiser.time">5 to 8 PM</p>
+              <p class="fp-info" data-i18n="fundraiser.where">In the 25th Ward · Parking available</p>
               {isPage && map ? (
-                <p class="fp-venue"><a href={map} target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="fundraiser.venue">Chicago Liberation Center · 2712 W Cermak Rd, Chicago</span></a></p>
+                <p class="fp-venue"><a href={map} target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="fundraiser.venue">Marina Bay · 2121 S Lumber St, Chicago</span></a></p>
               ) : (
-                <p class="fp-venue" data-i18n="fundraiser.venue">Chicago Liberation Center · 2712 W Cermak Rd, Chicago</p>
+                <p class="fp-venue" data-i18n="fundraiser.venue">Marina Bay · 2121 S Lumber St, Chicago</p>
               )}
-              <p class="fp-solid" data-i18n="fundraiser.solidarity">Solidarity tickets also available</p>
-              {isPage && <p class="fp-how" data-i18n="fundraiser.how">RSVP either way. Joining on Zoom? We email you the link.</p>}
+              {isPage && <p class="fp-solid" data-i18n="fundraiser.entrance">Also through the 88 Marketplace entrance, 2105 S Jefferson St</p>}
+              {isPage && <p class="fp-how" data-i18n="fundraiser.how">We will talk about the state of the race, and how we fight the billionaires to re-elect Byron.</p>}
               <div class="fp-actions">
                 {isPage ? (
                   <a class="btn btn-orange btn-massive fp-cta" href={ev.rsvp} target="_blank" rel="noopener noreferrer">
-                    <span data-i18n="promo.cta">RSVP</span>
+                    <span data-i18n="promo.cta">Contribute</span>
                     <span class="fp-sr" data-i18n="promo.new_tab">(opens in a new tab)</span>
                   </a>
                 ) : (
                   <a class="btn btn-orange btn-massive fp-cta" href={`${base}/fundraiser/`}>
-                    <span data-i18n="promo.cta">RSVP</span>
+                    <span data-i18n="promo.join">Join us</span>
                   </a>
                 )}
-                {isPage && <p class="fp-solid-how" data-i18n="fundraiser.solidarity_how">Can't do $25? Choose the $0 option on the RSVP form.</p>}
+                {isPage && <p class="fp-solid-how" data-i18n="fundraiser.mail">Prefer to give by mail? Call 773-559-8246.</p>}
                 {isPage && (
                   <p class="fp-cal">
                     <a data-lang="en" href={`${base}${icsPath(ev, 'en')}`}>
@@ -402,15 +400,18 @@ const map = ev ? mapHref(ev) : null;
     width: 100%;
   }
 
-  .fp-chips {
-    width: 100%;
-  }
-
-  .fp-chips :global(.tz-page .tz-chip) {
-    border-color: var(--fp-navy);
-  }
-
-  .fp-chips :global(.tz-page .tz-home) {
+  /* The hours, in a dashed orange tag like the stamp */
+  .fp-time {
+    margin: 0;
+    padding: 4px 14px;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    background: var(--orange);
+    border: 3px dashed var(--fp-navy);
+    border-radius: 8px;
     box-shadow: 4px 4px 0 var(--blue);
   }
 
@@ -469,7 +470,7 @@ const map = ev ? mapHref(ev) : null;
     color: var(--cream-light);
   }
 
-  /* Wrap after the dot, never inside "Tickets from $25" */
+  /* Wrap after the dot, never inside a phrase */
   .fp-info {
     display: flex;
     flex-wrap: wrap;
@@ -561,8 +562,7 @@ const map = ev ? mapHref(ev) : null;
   /* ---- Motion ----
      Static by default. .fp-play (page, on load) or .fp-armed.visible (home,
      on scroll) runs it; .fp-armed before it is seen holds the pieces back. */
-  .fp-armed:not(.visible) .fp-a,
-  .fp-armed:not(.visible) .fp-chips :global(.tz-chip) {
+  .fp-armed:not(.visible) .fp-a {
     opacity: 0;
     animation: none;
   }
@@ -591,21 +591,6 @@ const map = ev ? mapHref(ev) : null;
   .fp-armed.visible .fp-a-k {
     animation: fp-land 0.4s var(--ease-out-back) backwards;
     animation-delay: calc(0.75s + var(--k, 0) * 0.16s);
-  }
-
-  /* Chips: TimeChips flips them on load; home replays it on scroll-in */
-  .fp-armed.visible .fp-chips :global(.tz-chip) {
-    animation-name: tz-flip;
-    animation-duration: 0.5s;
-    animation-timing-function: var(--ease-out-back);
-    animation-fill-mode: backwards;
-    animation-delay: calc(1.15s + var(--i, 0) * 0.09s);
-  }
-
-  .fp-armed.visible .fp-chips :global(.tz-home) {
-    animation:
-      tz-flip 0.5s var(--ease-out-back) calc(1.15s + var(--i, 0) * 0.09s) backwards,
-      tz-home-ring 2.8s ease-in-out 2s infinite;
   }
 
   @keyframes fp-punch {
@@ -677,7 +662,7 @@ const map = ev ? mapHref(ev) : null;
       width: 100%;
     }
 
-    /* Phones: the $0 how-to sits right under the button, calendar after */
+    /* Phones: the mail line sits right under the button, calendar after */
     .fp-cal {
       order: 2;
     }
@@ -685,8 +670,7 @@ const map = ev ? mapHref(ev) : null;
 
   @media (prefers-reduced-motion: reduce) {
     .fp .fp-a,
-    .fp-armed .fp-a,
-    .fp-armed .fp-chips :global(.tz-chip) {
+    .fp-armed .fp-a {
       opacity: 1;
       animation: none !important;
     }

@@ -2868,5 +2868,33 @@
     "sponsor": "25th Ward Office",
     "source": "https://www.instagram.com/25thwardoffice/p/DgyL116ve8B/",
     "expires": "2026-12-21"
+  },
+  {
+    "id": "meetup-2027-01-14-marina-bay-fundraiser",
+    "kind": "meetup",
+    "title": {
+      "en": "Re-Elect Byron Fundraiser",
+      "es": "Recaudación para reelegir a Byron"
+    },
+    "line": {
+      "en": "Help re-elect a champion for the people. We will talk about the state of the race and how we fight the billionaires to keep Byron on the City Council. Also reachable through the 88 Marketplace entrance, 2105 S Jefferson St. Parking is available.",
+      "es": "Ayuda a reelegir a un defensor del pueblo. Hablaremos sobre el estado de la contienda y cómo lucharemos contra los multimillonarios para que Byron siga en el Concejo Municipal. También se llega por la entrada de 88 Marketplace, 2105 S Jefferson St. Hay estacionamiento."
+    },
+    "start": "2027-01-14T17:00:00-06:00",
+    "end": "2027-01-14T20:00:00-06:00",
+    "location": "Marina Bay",
+    "address": "2121 S Lumber St, Chicago",
+    "geo": {
+      "lat": 41.85452,
+      "lng": -87.64046
+    },
+    "rsvp": "https://secure.actblue.com/donate/byronjan",
+    "action": {
+      "en": "Contribute",
+      "es": "Haz tu aporte"
+    },
+    "sponsor": null,
+    "source": "https://secure.actblue.com/donate/byronjan",
+    "expires": "2027-01-14"
   }
 ]
