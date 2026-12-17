@@ -1,38 +1,46 @@
 ---
-// The campaign fundraiser on the shareable short link /fundraiser/. Today: Thu
-// Jan 14, 2027, 5 to 8 PM at Marina Bay, 2121 S Lumber St (ActBlue page byronjan).
-// For the next one, point EVENT_ID at its events.json entry and update the
-// fundraiser.* / promo.* strings. Drawn in the Nov 12, 2026 poster's look
+// A campaign fundraiser as a poster. Which one: the `slot` prop, a key of
+// FUNDRAISERS in src/data/fundraisers.js (its events.json entry and its words in
+// both languages). /fundraiser/ is the Jan 14, 2027 Marina Bay one (the
+// default); the home page mounts every slot and shows only the first that is
+// not over. Drawn in the Nov 12, 2026 poster's look
 // (events/virtual-fundraiser-2026-11-12/graphics/feed.png): navy field with a
 // faint sun-ring pattern and a slanted lower edge, the taped and tilted print,
 // the orange dashed stamp, and the varsity headline with stepped extrudes.
 // One component, two places, so the styles are shared, not copied:
 //   variant="home": the home page feature under the Hero. Its one button goes
-//     to /fundraiser/. Past the event day it renders nothing (build) and
-//     removes itself (browser, the morning after, Chicago time).
+//     to the slot's homeHref. Past the event day it renders nothing (build) and
+//     removes itself (browser, the morning after, Chicago time); while an
+//     earlier slot is still on the page, it removes itself too.
 //   variant="page": the hero of /fundraiser/. The big Contribute button opens
 //     ActBlue in a new tab, with the calendar links; past the event day those go and the
 //     "has passed" line shows instead.
-// Facts come from the events.json entry (RSVP URL, start, expiry). Strings:
-// promo.*, fundraiser.* in src/i18n/en.json and es.json, English baked in.
+// Facts come from the events.json entry (RSVP URL, start, expiry). Words: the
+// slot's `t` (both languages, swapped by [data-lang]); buttons and links use
+// promo.* and fundraiser.* in src/i18n/en.json and es.json, English baked in.
 // Motion: home plays when scrolled into view (motion.js observeNew), page plays
 // on load. Without the script, or under reduced motion, everything is static
 // and complete.
 import { all, icsPath, mapHref, startDate, todayChicago } from '../data/events.js';
 import Countdown from './Countdown.astro';
+import Bi from './Bi.astro';
+import { FUNDRAISERS } from '../data/fundraisers.js';
 
 interface Props {
   variant?: 'home' | 'page';
+  slot?: string;
 }
-const { variant = 'home' } = Astro.props;
-const EVENT_ID = 'meetup-2027-01-14-marina-bay-fundraiser';
-const ev = all.find((e) => e.id === EVENT_ID);
+const { variant = 'home', slot = 'marina-bay' } = Astro.props;
+const cfg = FUNDRAISERS[slot];
+if (!cfg) throw new Error(`FundraiserPoster: no slot "${slot}" in src/data/fundraisers.js`);
+const { t } = cfg;
+const ev = all.find((e) => e.id === cfg.id);
 const live = Boolean(ev && ev.rsvp && ev.expires && ev.expires >= todayChicago());
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const isPage = variant === 'page';
 const render = isPage || live;
 const Head = isPage ? 'h1' : 'h2';
-const headId = `fp-head-${variant}`;
+const headId = `fp-head-${variant}-${slot}`;
 // Venue map link, built the way EventCard builds its address link.
 const map = ev ? mapHref(ev) : null;
 ---
@@ -40,14 +48,14 @@ const map = ev ? mapHref(ev) : null;
 {render && (
   <section
     class:list={['fp', `fp-${variant}`, { 'fp-play': isPage }]}
-    id={isPage ? undefined : 'fundraiser'}
+    id={isPage ? undefined : cfg.anchor}
     aria-labelledby={headId}
     data-fp={variant}
     data-expires={!isPage && ev ? ev.expires : undefined}
   >
     <div class="fp-field">
       <div class="fp-grid container-wide">
-        <p class="fp-stamp fp-a fp-a-stamp"><span class="fp-stamp-in" data-i18n="promo.label">Fundraiser</span></p>
+        <p class="fp-stamp fp-a fp-a-stamp"><span class="fp-stamp-in"><Bi t={t.label} /></span></p>
 
         <figure class="fp-print fp-a fp-a-print">
           <span class="fp-tape" aria-hidden="true"></span>
@@ -66,34 +74,34 @@ const map = ev ? mapHref(ev) : null;
 
         <div class="fp-headwrap">
           <Head class="fp-head" id={headId}>
-            <span class="fp-l fp-l1 fp-a fp-a-l1" data-i18n="fundraiser.head_l1">A Champion</span>
-            <span class="fp-l fp-l2 fp-a fp-a-l2" data-i18n="fundraiser.head_l2">For the People</span>
+            <span class="fp-l fp-l1 fp-a fp-a-l1"><Bi t={t.head_l1} /></span>
+            <span class="fp-l fp-l2 fp-a fp-a-l2"><Bi t={t.head_l2} /></span>
           </Head>
         </div>
 
         <div class="fp-body">
           <ul class="fp-kick" role="list">
-            <li class="fp-a fp-a-k" style="--k: 0" data-i18n="fundraiser.kick1">No developer money.</li>
-            <li class="fp-a fp-a-k" style="--k: 1" data-i18n="fundraiser.kick2">No corporate PACs.</li>
-            <li class="fp-a fp-a-k fp-punch" style="--k: 2" data-i18n="fundraiser.kick3">Just us.</li>
+            <li class="fp-a fp-a-k" style="--k: 0"><Bi t={t.kick1} /></li>
+            <li class="fp-a fp-a-k" style="--k: 1"><Bi t={t.kick2} /></li>
+            <li class="fp-a fp-a-k fp-punch" style="--k: 2"><Bi t={t.kick3} /></li>
           </ul>
 
           <p class="fp-when">
-            {ev && <time class="fp-date" datetime={startDate(ev)} data-i18n="fundraiser.date_long">Thursday, January 14</time>}
+            {ev && <time class="fp-date" datetime={startDate(ev)}><Bi t={t.date_long} /></time>}
             {live && ev && <Countdown start={ev.start} variant="bar" delay={isPage ? 1.2 : 0} />}
           </p>
 
           {live && ev && (
             <div class="fp-live" data-fp-live>
-              <p class="fp-time" data-i18n="fundraiser.time">5 to 8 PM</p>
-              <p class="fp-info" data-i18n="fundraiser.where">In the 25th Ward · Parking available</p>
+              <p class="fp-time"><Bi t={t.time} /></p>
+              <p class="fp-info"><Bi t={t.where} /></p>
               {isPage && map ? (
-                <p class="fp-venue"><a href={map} target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="fundraiser.venue">Marina Bay · 2121 S Lumber St, Chicago</span></a></p>
+                <p class="fp-venue"><a href={map} target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><Bi t={t.venue} /></span></a></p>
               ) : (
-                <p class="fp-venue" data-i18n="fundraiser.venue">Marina Bay · 2121 S Lumber St, Chicago</p>
+                <p class="fp-venue"><Bi t={t.venue} /></p>
               )}
-              {isPage && <p class="fp-solid" data-i18n="fundraiser.entrance">Also through the 88 Marketplace entrance, 2105 S Jefferson St</p>}
-              {isPage && <p class="fp-how" data-i18n="fundraiser.how">We will talk about the state of the race, and how we fight the billionaires to re-elect Byron.</p>}
+              {isPage && t.entrance && <p class="fp-solid"><Bi t={t.entrance} /></p>}
+              {isPage && t.how && <p class="fp-how"><Bi t={t.how} /></p>}
               <div class="fp-actions">
                 {isPage ? (
                   <a class="btn btn-orange btn-massive fp-cta" href={ev.rsvp} target="_blank" rel="noopener noreferrer">
@@ -101,11 +109,11 @@ const map = ev ? mapHref(ev) : null;
                     <span class="fp-sr" data-i18n="promo.new_tab">(opens in a new tab)</span>
                   </a>
                 ) : (
-                  <a class="btn btn-orange btn-massive fp-cta" href={`${base}/fundraiser/`}>
+                  <a class="btn btn-orange btn-massive fp-cta" href={`${base}${cfg.homeHref}`}>
                     <span data-i18n="promo.join">Join us</span>
                   </a>
                 )}
-                {isPage && <p class="fp-solid-how" data-i18n="fundraiser.mail">Prefer to give by mail? Call 773-559-8246.</p>}
+                {isPage && t.mail && <p class="fp-solid-how"><Bi t={t.mail} /></p>}
                 {isPage && (
                   <p class="fp-cal">
                     <a data-lang="en" href={`${base}${icsPath(ev, 'en')}`}>
@@ -134,11 +142,14 @@ const map = ev ? mapHref(ev) : null;
 )}
 
 {live && ev && (
-  <script is:inline define:vars={{ EXPIRES: ev.expires, VARIANT: variant }}>
+  <script is:inline define:vars={{ EXPIRES: ev.expires, VARIANT: variant, HEAD_ID: headId }}>
     // The morning after (Chicago time): the home feature removes itself; the
     // page swaps its RSVP block for the "has passed" line. Even with no redeploy.
+    // Home: while an earlier fundraiser's feature is still on the page, this
+    // one steps aside (the earlier one's script has already run).
     (function () {
-      var root = document.querySelector('[data-fp="' + VARIANT + '"]');
+      var head = document.getElementById(HEAD_ID);
+      var root = head ? head.closest('[data-fp]') : null;
       if (!root) return;
       var today = '';
       try {
@@ -147,6 +158,11 @@ const map = ev ? mapHref(ev) : null;
         today = '';
       }
       var past = /^\d{4}-\d{2}-\d{2}$/.test(today) ? today > EXPIRES : Date.now() > new Date(EXPIRES + 'T23:59:59').getTime();
+      if (VARIANT === 'home' && !past) {
+        var first = document.querySelector('[data-fp="home"]');
+        if (first && first !== root) root.remove();
+        return;
+      }
       if (!past) return;
       if (VARIANT === 'home') {
         root.remove();
@@ -336,6 +352,11 @@ const map = ev ? mapHref(ev) : null;
 
   :global(html[lang='es']) .fp-l1 { font-size: 11.6cqi; }
   :global(html[lang='es']) .fp-l2 { font-size: 8.9cqi; }
+
+  /* Both languages are in the markup (Bi.astro); only the current one shows. */
+  .fp :global([data-lang][hidden]) {
+    display: none;
+  }
 
   /* ---- Body ---- */
   .fp-body {

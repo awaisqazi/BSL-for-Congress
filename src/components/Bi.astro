@@ -1,0 +1,10 @@
+---
+// One string in both languages: the English shows, the Spanish waits hidden;
+// i18n.js swaps them with the language toggle ([data-lang]).
+interface Props {
+  t: { en: string; es: string };
+}
+const { t } = Astro.props;
+---
+
+<span data-lang="en">{t.en}</span><span data-lang="es" hidden>{t.es}</span>

@@ -29,6 +29,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </button>
         <div class="nav-cal-pop" id="nav-cal-pop" role="dialog" aria-labelledby="nav-cal-title" data-navcal-pop hidden>
           <span class="calg-sr" id="nav-cal-title" data-i18n="events.cal_label">Plan Your Month</span>
+          <div class="nav-cal-scroll">
           <div class="calg-head">
             <button type="button" class="calg-arrow" data-navcal-prev><span class="calg-sr" data-i18n="events.cal_prev">Previous month</span><span aria-hidden="true">←</span></button>
             <p class="calg-month" data-navcal-month aria-live="polite"></p>
@@ -38,6 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <p class="caln-label" data-i18n="events.cal_next_up">Next up</p>
           <ul class="caln-rows" data-navcal-rows></ul>
           <a class="caln-full" href={`${base}/volunteer/#calendar`}><span data-i18n="events.cal_full">See the full calendar</span> <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </li>
     </ul>
@@ -386,7 +388,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     z-index: 2;
     width: 340px;
     transform: translateX(-50%);
-    padding: var(--space-lg) var(--space-md) var(--space-sm);
     background: var(--cream-light);
     background-image: repeating-linear-gradient(180deg, transparent, transparent 35px, rgba(27, 54, 93, 0.05) 35px, rgba(27, 54, 93, 0.05) 36px);
     box-shadow: var(--shadow-lg);
@@ -395,6 +396,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   .nav-cal-pop[hidden] {
     display: none;
+  }
+
+  /* The contents scroll inside the card when a busy day's list is taller than
+     the window (the card's top sits just under the navbar). The tape and the
+     hover bridge stay on the card, outside the scroll area. */
+  .nav-cal-scroll {
+    max-height: calc(100vh - var(--promo-offset, 0px) - var(--nav-height) - 24px);
+    max-height: calc(100dvh - var(--promo-offset, 0px) - var(--nav-height) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: var(--space-lg) var(--space-md) var(--space-sm);
   }
 
   /* Tape on top */
