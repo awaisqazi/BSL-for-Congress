@@ -862,5 +862,63 @@
       "href": "https://secure.actblue.com/donate/byronjan"
     },
     "expires": "2027-01-14"
+  },
+  {
+    "slug": "2026-12-20-holiday-fundraiser-party",
+    "date": "2026-12-17",
+    "kind": "event",
+    "title": {
+      "en": "Holiday Fundraiser Party, Sunday December 20",
+      "es": "Fiesta navideña de recaudación, domingo 20 de diciembre"
+    },
+    "summary": {
+      "en": "Celebrate the season with Byron and the neighbors and volunteers powering his re-election, Sunday at 6 PM at the 25th Ward IPO, 2102 W Cermak Rd.",
+      "es": "Celebra las fiestas con Byron y con los vecinos y voluntarios que impulsan su reelección, el domingo a las 6 PM en el 25th Ward IPO, 2102 W Cermak Rd."
+    },
+    "body": {
+      "en": [
+        "Celebrate the season with Byron and the neighbors and volunteers powering his re-election. Join us Sunday, December 20, at 6 PM for food, music and community, at the 25th Ward IPO, 2102 W Cermak Rd.",
+        "This campaign takes no developer money. Your contribution helps us knock doors, print literature and turn out voters before Election Day, February 23.",
+        "If you can make a donation, we would be very grateful. If you would rather give your time talking to neighbors and voters, we would love that too. No one will be turned away for lack of funds.",
+        "To contribute by mail, call 773-559-8246."
+      ],
+      "es": [
+        "Celebra las fiestas con Byron y con los vecinos y voluntarios que impulsan su reelección. Acompáñanos el domingo 20 de diciembre a las 6 PM para disfrutar de comida, música y comunidad, en el 25th Ward IPO, 2102 W Cermak Rd.",
+        "Esta campaña no acepta dinero de las inmobiliarias. Tu contribución nos ayuda a tocar puertas, imprimir materiales y movilizar a los votantes antes de las elecciones del 23 de febrero.",
+        "Si puedes hacer una donación, te lo agradeceremos mucho. Si prefieres donar tu tiempo para platicar con vecinos y votantes, también nos encantaría. Todos son bienvenidos, aunque no puedan donar.",
+        "Para contribuir por correo, llama al 773-559-8246."
+      ]
+    },
+    "event": {
+      "start": "2026-12-20T18:00:00-06:00",
+      "location": {
+        "en": "25th Ward IPO, 2102 W Cermak Rd",
+        "es": "25th Ward IPO, 2102 W Cermak Rd"
+      }
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Contribute",
+          "es": "Haz tu aporte"
+        },
+        "href": "https://secure.actblue.com/donate/byrondec"
+      },
+      {
+        "label": {
+          "en": "Knock doors with us",
+          "es": "Toca puertas con nosotros"
+        },
+        "href": "/volunteer#signup"
+      }
+    ],
+    "source": {
+      "label": {
+        "en": "The campaign's ActBlue page",
+        "es": "La página de ActBlue de la campaña"
+      },
+      "href": "https://secure.actblue.com/donate/byrondec"
+    },
+    "expires": "2026-12-20"
   }
 ]

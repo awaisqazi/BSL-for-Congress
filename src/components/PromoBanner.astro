@@ -1,20 +1,25 @@
 ---
-// Sitewide announcement bar for the campaign fundraiser, Thu Jan 14, 2027,
-// 5 to 8 PM at Marina Bay, 2121 S Lumber St. Layout.astro mounts it at the very
-// top of <body> on every public page (not /links, /fundraiser, /genz, /rsvp or
-// /lobbyday, which pass promo={false}; /admin/ does not use Layout).
+// Sitewide announcement bar for the campaign's next fundraiser. It carries
+// every fundraiser in SLOTS below and shows the first one that is not over:
+// the Holiday Fundraiser Party (Sun Dec 20, 2026, 6 PM, 25th Ward IPO), then
+// the Marina Bay fundraiser (Thu Jan 14, 2027, 5 to 8 PM). When the first
+// ends, the next one takes the bar on the following page view, no redeploy
+// needed. Layout.astro mounts it at the very top of <body> on every public
+// page (not /links, /fundraiser, /genz, /rsvp or /lobbyday, which pass
+// promo={false}; /admin/ does not use Layout).
 //
 // Dressed like the fundraiser poster (FundraiserPoster.astro): navy field,
 // orange star, the label in the display face, an orange pill button.
 //
-// Single source of truth: the events.json entry below (date, start, end).
-// "Join us" goes to the short link /fundraiser/, where the Contribute button
-// opens ActBlue. If the entry is removed, or the build runs after the event has
-// ended (its `end`, or its `start` when it has no end), nothing renders. In the
-// browser, the inline script takes the bar down at that same instant (an
-// absolute time, so the visitor's time zone does not matter) and for anyone
-// who dismissed it, before first paint so it never flashes. `data-expires`
-// also lets the site's existing expiry scripts (RoadCTA, NextUp) remove it.
+// Facts (date, start, end) come from each slot's events.json entry; the date
+// and time are written from it, both languages, so they cannot drift. "Join
+// us" goes to that event's page on our own domain. A slot is over at its
+// event's `end`, or at the end of its event day when it has no end. If every
+// slot is over at build time, nothing renders. In the browser, the inline
+// script picks the live slot before first paint, so expired or dismissed bars
+// never flash; dismissing hides the bar until that event is over.
+// `data-expires` (the last slot's day) also lets the site's existing expiry
+// scripts (RoadCTA, NextUp) remove it.
 //
 // Layout: the navbar is position: fixed. This element sits in flow at the top
 // (its height reserves the space) and holds a fixed bar. Its presence turns on
@@ -24,33 +29,42 @@
 // --promo-h. Once the reader scrolls, the bar tucks up and the nav slides to
 // top 0, so the fixed chrome below the fold is exactly what it was before.
 //
-// Strings: promo.label, promo.date, promo.time, promo.where, promo.join and
-// promo.close in src/i18n/en.json and es.json (English baked in here).
+// Strings: the Jan 14 label and place are promo.label and promo.where, and
+// promo.join and promo.close, in src/i18n/en.json and es.json (English baked
+// in here); the Dec 20 slot carries its own words.
 import { all, stamp, timeRange, todayChicago } from '../data/events.js';
 import en from '../i18n/en.json';
 import es from '../i18n/es.json';
 
-const EVENT_ID = 'meetup-2027-01-14-marina-bay-fundraiser';
-const STORAGE_KEY = 'bsl-promo-fundraiser-2027-01-14';
+const SLOTS = [
+  {
+    id: 'meetup-2026-12-20-holiday-fundraiser-party',
+    key: 'bsl-promo-holiday-party-2026-12-20',
+    label: { en: 'Holiday Fundraiser Party', es: 'Fiesta navideña de recaudación' },
+    where: { en: '25th Ward IPO', es: '25th Ward IPO' },
+    href: '/news/2026-12-20-holiday-fundraiser-party/',
+  },
+  {
+    id: 'meetup-2027-01-14-marina-bay-fundraiser',
+    key: 'bsl-promo-fundraiser-2027-01-14',
+    label: { en: en.promo.label, es: es.promo.label },
+    where: { en: en.promo.where, es: es.promo.where },
+    href: '/fundraiser/',
+  },
+];
 
-const ev = all.find((e) => e.id === EVENT_ID);
-// Up until the event is over: its end, or its start when it has no end.
-const until = ev ? ev.end || ev.start : null;
-const live = Boolean(ev && ev.expires && ev.expires >= todayChicago() && Date.now() < new Date(until).getTime());
-
-// Guard: the baked date and start time must match the entry, so a moved event
-// fails the build instead of showing the wrong day or hour.
-if (live) {
-  const s = { en: stamp(ev, 'en'), es: stamp(ev, 'es') };
-  const flat = (x) => x.toLowerCase().replace(/,/g, '');
-  const ok =
-    en.promo.date === `${s.en.weekday}, ${s.en.day}` &&
-    flat(es.promo.date) === flat(`${s.es.weekday} ${s.es.day}`) &&
-    Boolean(timeRange(ev, 'en')) &&
-    en.promo.time === timeRange(ev, 'en') &&
-    es.promo.time === timeRange(ev, 'es');
-  if (!ok) throw new Error(`PromoBanner: promo.date / promo.time in the i18n files no longer match events.json entry ${EVENT_ID}`);
-}
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const items = SLOTS.map((slot) => {
+  const ev = all.find((e) => e.id === slot.id);
+  if (!ev || !ev.expires) return null;
+  // Over at its end, or at the end of its (Chicago) event day.
+  const until = ev.end || `${ev.expires}T23:59:59${ev.start.slice(-6)}`;
+  if (ev.expires < todayChicago() || Date.now() >= new Date(until).getTime()) return null;
+  const date = (lang) => cap(`${stamp(ev, lang).weekday}, ${stamp(ev, lang).day}`);
+  return { ...slot, until, expires: ev.expires, date: { en: date('en'), es: date('es') }, time: { en: timeRange(ev, 'en'), es: timeRange(ev, 'es') } };
+}).filter(Boolean);
+const live = items.length > 0;
+const lastExpires = live ? items[items.length - 1].expires : null;
 
 // Five-point star, as in the campaign logo.
 const STAR = 'M12 1.5l3.09 6.97 7.41.64-5.62 4.88 1.68 7.26L12 17.4l-6.56 3.85 1.68-7.26L1.5 9.11l7.41-.64z';
@@ -58,21 +72,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 {live && (
-  <aside id="bsl-promo" class="promo" aria-labelledby="bsl-promo-label" data-expires={ev.expires}>
+  <aside id="bsl-promo" class="promo" aria-labelledby="bsl-promo-label-0" data-expires={lastExpires}>
     <div class="promo-bar" data-promo-bar>
       <div class="promo-inner">
-        <p class="promo-info">
-          <span class="promo-stars" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24"><path d={STAR} fill="currentColor" /></svg>
-          </span>
-          <span class="promo-text">
-            <strong class="promo-label" id="bsl-promo-label" data-i18n="promo.label">Fundraiser</strong>
-            <span class="promo-meta"><span data-i18n="promo.date">Thu, Jan 14</span><svg class="promo-sep" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg><span data-i18n="promo.time">5 to 8 PM</span><svg class="promo-sep promo-sep-where" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg><span class="promo-where" data-i18n="promo.where">Marina Bay</span></span>
-          </span>
-        </p>
-        <a class="promo-cta" href={`${base}/fundraiser/`}>
-          <span data-i18n="promo.join">Join us</span>
-        </a>
+        {items.map((it, i) => (
+          <div class="promo-item" data-promo-item data-key={it.key} data-until={it.until} data-expires={it.expires} hidden={i > 0 ? true : undefined}>
+            <p class="promo-info">
+              <span class="promo-stars" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24"><path d={STAR} fill="currentColor" /></svg>
+              </span>
+              <span class="promo-text">
+                <strong class="promo-label" id={`bsl-promo-label-${i}`}><span data-lang="en">{it.label.en}</span><span data-lang="es" hidden>{it.label.es}</span></strong>
+                <span class="promo-meta"><span data-lang="en">{it.date.en}</span><span data-lang="es" hidden>{it.date.es}</span><svg class="promo-sep" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg><span data-lang="en">{it.time.en}</span><span data-lang="es" hidden>{it.time.es}</span><svg class="promo-sep promo-sep-where" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg><span class="promo-where"><span data-lang="en">{it.where.en}</span><span data-lang="es" hidden>{it.where.es}</span></span></span>
+              </span>
+            </p>
+            <a class="promo-cta" href={`${base}${it.href}`}>
+              <span data-i18n="promo.join">Join us</span>
+            </a>
+          </div>
+        ))}
         <button type="button" class="promo-close" data-promo-close>
           <span class="promo-sr" data-i18n="promo.close">Hide this announcement</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -83,27 +101,39 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 )}
 
 {live && (
-  <script is:inline define:vars={{ STORAGE_KEY, EXPIRES: ev.expires, UNTIL: until }}>
+  <script is:inline>
     // Runs synchronously right after the markup, before the navbar is parsed
     // and before first paint: dismissed or expired bars never flash.
     var root = document.getElementById('bsl-promo');
     if (root) {
-      var gone = false;
-      try {
-        gone = localStorage.getItem(STORAGE_KEY) === '1';
-      } catch (e) {
-        gone = false;
-      }
-      // Over: the event has ended (absolute instant, any time zone).
-      if (Date.now() >= new Date(UNTIL).getTime()) gone = true;
-      // Backstop: the Chicago calendar date is past the event day.
       var today = '';
       try {
         today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
       } catch (e) {
         today = '';
       }
-      if (/^\d{4}-\d{2}-\d{2}$/.test(today) && today > EXPIRES) gone = true;
+      // The first slot that is not over (absolute instant, any time zone; the
+      // Chicago calendar date past the event day is the backstop).
+      var item = null;
+      root.querySelectorAll('[data-promo-item]').forEach(function (el) {
+        var over = Date.now() >= new Date(el.getAttribute('data-until')).getTime() ||
+          (/^\d{4}-\d{2}-\d{2}$/.test(today) && today > el.getAttribute('data-expires'));
+        if (!item && !over) item = el;
+        else el.remove();
+      });
+      var STORAGE_KEY = item ? item.getAttribute('data-key') : '';
+      var UNTIL = item ? item.getAttribute('data-until') : '';
+      var gone = !item;
+      if (item) {
+        try {
+          gone = localStorage.getItem(STORAGE_KEY) === '1';
+        } catch (e) {
+          gone = false;
+        }
+        item.hidden = false;
+        var lab = item.querySelector('.promo-label');
+        if (lab) root.setAttribute('aria-labelledby', lab.id);
+      }
 
       if (gone) {
         root.remove();
@@ -234,6 +264,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     grid-template-areas: 'info cta close';
     align-items: center;
     column-gap: var(--space-md);
+  }
+
+  /* Each slot lays its words and button straight into the bar's grid. */
+  .promo-item {
+    display: contents;
+  }
+
+  .promo-item[hidden] {
+    display: none;
   }
 
   .promo-info {

@@ -739,7 +739,6 @@
   },
   "promo": {
     "label": "Recaudación",
-    "date": "Jue, 14 ene",
     "where": "Marina Bay",
     "when_sr": "Hora de inicio por zona horaria:",
     "et": "7 PM ET",
@@ -749,7 +748,6 @@
     "cta": "Haz tu aporte",
     "new_tab": "(se abre en una pestaña nueva)",
     "close": "Ocultar este aviso",
-    "time": "5 a 8 PM",
     "join": "Acompáñanos"
   },
   "fundraiser": {

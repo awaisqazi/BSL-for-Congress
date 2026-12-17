@@ -2896,5 +2896,36 @@
     "sponsor": null,
     "source": "https://secure.actblue.com/donate/byronjan",
     "expires": "2027-01-14"
+  },
+  {
+    "id": "meetup-2026-12-20-holiday-fundraiser-party",
+    "kind": "meetup",
+    "title": {
+      "en": "Holiday Fundraiser Party",
+      "es": "Fiesta navideña de recaudación"
+    },
+    "line": {
+      "en": "Celebrate the season with Byron and the neighbors and volunteers powering his re-election: food, music and community. Give what you can, or give your time talking to neighbors. No one will be turned away for lack of funds.",
+      "es": "Celebra las fiestas con Byron y con los vecinos y voluntarios que impulsan su reelección: comida, música y comunidad. Aporta lo que puedas, o dona tu tiempo platicando con los vecinos. Todos son bienvenidos, aunque no puedan donar."
+    },
+    "start": "2026-12-20T18:00:00-06:00",
+    "end": null,
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": "https://secure.actblue.com/donate/byrondec",
+    "action": {
+      "en": "Contribute",
+      "es": "Haz tu aporte"
+    },
+    "sponsor": null,
+    "source": "https://secure.actblue.com/donate/byrondec",
+    "expires": "2026-12-20"
   }
 ]

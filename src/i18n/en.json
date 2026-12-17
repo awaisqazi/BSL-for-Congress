@@ -739,7 +739,6 @@
   },
   "promo": {
     "label": "Fundraiser",
-    "date": "Thu, Jan 14",
     "where": "Marina Bay",
     "when_sr": "Start time by time zone:",
     "et": "7 PM ET",
@@ -749,7 +748,6 @@
     "cta": "Contribute",
     "new_tab": "(opens in a new tab)",
     "close": "Hide this announcement",
-    "time": "5 to 8 PM",
     "join": "Join us"
   },
   "fundraiser": {

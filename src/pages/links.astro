@@ -11,6 +11,11 @@ const host = Astro.site ? Astro.site.host : "sigchofor25.com";
 // start and expiry come from its events.json entry; it stops rendering once the Chicago date is past.
 const lobby = allEvents.find((e) => e.id === "meetup-2026-12-02-springfield-lobby-day");
 const showLobby = Boolean(lobby && lobby.rsvp && lobby.expires >= todayChicago());
+// Featured strip for the Dec 20 Holiday Fundraiser Party: leads to its Latest
+// post; every word comes from its events.json entry (both languages) and it
+// comes down with the entry's expiry. Sits above the Jan 14 strip.
+const party = allEvents.find((e) => e.id === "meetup-2026-12-20-holiday-fundraiser-party");
+const showParty = Boolean(party && party.expires >= todayChicago());
 // Featured strip for the Jan 14 fundraiser at Marina Bay: leads to /fundraiser/;
 // start and expiry come from its events.json entry; it stops rendering once the Chicago date is past.
 const fundraiser = allEvents.find((e) => e.id === "meetup-2027-01-14-marina-bay-fundraiser");
@@ -23,8 +28,8 @@ const knock = allEvents.find((e) => e.id === FEATURED.id);
 const showKnock = Boolean(knock && knock.expires >= todayChicago());
 // "Sat, Nov 28 · 9:30 AM to 12:30 PM · 2102 W Cermak Rd" / "Sáb, 28 nov · ..."
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-const knockSub = (lang) =>
-  knock ? [cap(`${stamp(knock, lang).weekday}, ${stamp(knock, lang).day}`), timeRange(knock, lang), (knock.address || "").replace(/, Chicago$/, "")].filter(Boolean).join(" · ") : "";
+const knockSub = (lang, ev = knock) =>
+  ev ? [cap(`${stamp(ev, lang).weekday}, ${stamp(ev, lang).day}`), timeRange(ev, lang), (ev.address || "").replace(/, Chicago$/, "")].filter(Boolean).join(" · ") : "";
 ---
 
 <Layout
@@ -96,6 +101,17 @@ const knockSub = (lang) =>
       <!-- Primary Links: taped flyer strips. The body ask first (volunteer,
            canvass, Ward Night), then Donate, then the reading. -->
       <div class="links-list">
+        {showParty && party && (
+          <a href={`${base}/news/2026-12-20-holiday-fundraiser-party/`} class="link-strip link-strip-featured animate-in anim-pin" style="--tilt: -0.4deg" target="_blank" rel="noopener" data-expires={party.expires}>
+            <span class="link-feat-stamp"><span data-lang="en">{stamp(party, "en").day}</span><span data-lang="es" hidden>{stamp(party, "es").day}</span></span>
+            <span class="link-text link-feat-text">
+              <span class="link-feat-cd"><Countdown start={party.start} variant="strip" delay={0.9} /></span>
+              <span class="link-feat-main"><span data-lang="en">{party.title.en}</span><span data-lang="es" hidden>{party.title.es}</span></span>
+              <span class="link-feat-sub"><span data-lang="en">{knockSub("en", party)}</span><span data-lang="es" hidden>{knockSub("es", party)}</span></span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        )}
         {showFundraiser && fundraiser && (
           <a href={`${base}/fundraiser/`} class="link-strip link-strip-featured animate-in anim-pin" style="--tilt: 0.4deg" target="_blank" rel="noopener" data-expires={fundraiser.expires}>
             <span class="link-feat-stamp" data-i18n="linkspage.fundraiser_stamp">Jan 14</span>
@@ -129,7 +145,7 @@ const knockSub = (lang) =>
             <span class="link-arrow" aria-hidden="true">→</span>
           </a>
         )}
-        {(showFundraiser || showLobby || showKnock) && (
+        {(showParty || showFundraiser || showLobby || showKnock) && (
           <script is:inline>
             // Dated strips (data-expires) come down the morning after, even if
             // nobody redeploys. Separate from the calendar script so neither can break the other.
