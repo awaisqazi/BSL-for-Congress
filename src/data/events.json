@@ -2460,35 +2460,6 @@
     "expires": "2026-12-22"
   },
   {
-    "id": "canvass-2026-12-29-33rd-ward-working-families",
-    "kind": "canvass",
-    "slate": true,
-    "title": {
-      "en": "Canvass for Rossana Rodríguez Sánchez",
-      "es": "Caminata por Rossana Rodríguez Sánchez"
-    },
-    "line": {
-      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
-      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
-    },
-    "start": "2026-12-29T17:30:00-06:00",
-    "end": "2026-12-29T19:30:00-06:00",
-    "location": "33rd Ward Working Families Office",
-    "address": "3248 W Montrose Ave, Chicago",
-    "geo": {
-      "lat": 41.96123,
-      "lng": -87.70981
-    },
-    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
-    "action": {
-      "en": "RSVP",
-      "es": "Confirmar asistencia"
-    },
-    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
-    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155974",
-    "expires": "2026-12-29"
-  },
-  {
     "id": "canvass-2027-01-02-33rd-ward-working-families",
     "kind": "canvass",
     "slate": true,
