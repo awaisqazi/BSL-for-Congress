@@ -3379,8 +3379,8 @@
       "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
       "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
     },
-    "start": "2027-01-16T11:00:00-06:00",
-    "end": "2027-01-16T15:00:00-06:00",
+    "start": "2027-01-16T14:00:00-06:00",
+    "end": "2027-01-16T17:00:00-06:00",
     "location": "Pedestrian Coffee",
     "address": "939 W Belmont Ave, Chicago",
     "geo": {
@@ -3408,8 +3408,8 @@
       "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
       "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
     },
-    "start": "2027-01-17T14:00:00-06:00",
-    "end": "2027-01-17T17:00:00-06:00",
+    "start": "2027-01-17T11:00:00-06:00",
+    "end": "2027-01-17T14:00:00-06:00",
     "location": "Pedestrian Coffee",
     "address": "939 W Belmont Ave, Chicago",
     "geo": {
@@ -3424,5 +3424,65 @@
     "sponsor": "Kalen Luciano for 44th Ward",
     "source": "https://canvass.chicagodsa.org/?date=upcoming&event=mb.6707583",
     "expires": "2027-01-17"
+  },
+  {
+    "id": "meetup-2026-12-23-city-hall",
+    "kind": "meetup",
+    "title": {
+      "en": "Press Conference: Stop the Budget Cuts",
+      "es": "Conferencia de prensa: Alto a los recortes"
+    },
+    "line": {
+      "en": "Stand with Byron and library workers at City Hall before City Council meets at 9:30 AM.",
+      "es": "Acompaña a Byron y a los trabajadores de las bibliotecas en el Ayuntamiento antes de que el Concejo se reúna a las 9:30 de la mañana."
+    },
+    "start": "2026-12-23T09:00:00-06:00",
+    "end": null,
+    "location": {
+      "en": "Chicago City Hall",
+      "es": "Ayuntamiento de Chicago"
+    },
+    "address": "121 N LaSalle St, Chicago",
+    "geo": {
+      "lat": 41.88338,
+      "lng": -87.63234
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Tell us you're coming",
+      "es": "Avísanos que vienes"
+    },
+    "sponsor": null,
+    "source": "https://www.instagram.com/bslfor25/p/DhRPFH4DeAB/",
+    "expires": "2026-12-23"
+  },
+  {
+    "id": "canvass-2027-01-02-institute-of-cultural-affairs",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Angela Clay",
+      "es": "Caminata por Angela Clay"
+    },
+    "line": {
+      "en": "Knock doors for Angela Clay, 46th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Angela Clay, Distrito 46, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-02T11:30:00-06:00",
+    "end": "2027-01-02T14:00:00-06:00",
+    "location": "Institute of Cultural Affairs",
+    "address": "4750 N Sheridan Rd, Ste 429, Chicago",
+    "geo": {
+      "lat": 41.96847,
+      "lng": -87.65489
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.111b87cb-2cd4-4f48-9e36-15870d2f2803",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.111b87cb-2cd4-4f48-9e36-15870d2f2803",
+    "expires": "2027-01-02"
   }
 ]

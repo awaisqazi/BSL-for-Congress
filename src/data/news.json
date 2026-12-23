@@ -1,5 +1,45 @@
 [
   {
+    "slug": "2026-12-23-stop-the-budget-cuts",
+    "date": "2026-12-22",
+    "kind": "event",
+    "title": {
+      "en": "Save our libraries: City Hall, Wednesday 9 AM",
+      "es": "Salvemos las bibliotecas: Ayuntamiento, miércoles 9 AM"
+    },
+    "summary": {
+      "en": "Stand with Byron and library workers at a press conference on Wednesday, December 23 at 9 AM at City Hall, 121 N LaSalle St.",
+      "es": "Acompaña a Byron y a los trabajadores de las bibliotecas en una conferencia de prensa el miércoles 23 de diciembre a las 9 de la mañana en el Ayuntamiento, 121 N LaSalle St."
+    },
+    "body": {
+      "en": [
+        "Libraries are where our kids study, where neighbors find jobs and where families stay warm. A budget plan in City Council pulled $31 million from them. The library commissioner warns that would close 18 branches and lay off 256 workers, and the last-minute patch still falls short.",
+        "On Wednesday, December 23 at 9 AM we will be at City Hall, 121 N LaSalle St, with AFSCME 1215, the union of library workers, and neighbors from the community. City Council meets at 9:30 AM and could vote on this budget.",
+        "Tax the rich. Fund our libraries. Come stand with us Wednesday morning, and then knock doors with us."
+      ],
+      "es": [
+        "En las bibliotecas estudian nuestros hijos, los vecinos encuentran trabajo y las familias se resguardan del frío. Un plan de presupuesto en el Concejo Municipal les quitó 31 millones de dólares. El comisionado de bibliotecas advierte que eso cerraría 18 sucursales y despediría a 256 trabajadores, y el parche de última hora no alcanza.",
+        "El miércoles 23 de diciembre a las 9 de la mañana vamos a estar en el Ayuntamiento, 121 N LaSalle St, con AFSCME 1215, el sindicato de los trabajadores de las bibliotecas, y con vecinos de la comunidad. El Concejo se reúne a las 9:30 de la mañana y podría votar este presupuesto.",
+        "Que paguen los ricos y que se financien nuestras bibliotecas. Acompáñanos el miércoles por la mañana y después toca puertas con nosotros."
+      ]
+    },
+    "event": {
+      "start": "2026-12-23T09:00:00-06:00",
+      "location": {
+        "en": "Chicago City Hall, 121 N LaSalle St",
+        "es": "Ayuntamiento de Chicago, 121 N LaSalle St"
+      }
+    },
+    "source": {
+      "label": {
+        "en": "Byron Sigcho Lopez for 25th Ward Alderman, Instagram, December 22, 2026",
+        "es": "Byron Sigcho Lopez for 25th Ward Alderman, Instagram, 22 de diciembre de 2026"
+      },
+      "href": "https://www.instagram.com/bslfor25/p/DhRPFH4DeAB/"
+    },
+    "expires": "2026-12-23"
+  },
+  {
     "slug": "2026-12-15-santa-25th-ward",
     "date": "2026-12-13",
     "kind": "event",
