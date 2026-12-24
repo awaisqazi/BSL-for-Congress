@@ -3264,7 +3264,7 @@
       "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
     },
     "start": "2027-01-02T11:00:00-06:00",
-    "end": "2027-01-02T15:00:00-06:00",
+    "end": "2027-01-02T14:00:00-06:00",
     "location": "Pedestrian Coffee",
     "address": "939 W Belmont Ave, Chicago",
     "geo": {
@@ -3322,7 +3322,7 @@
       "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
     },
     "start": "2027-01-09T11:00:00-06:00",
-    "end": "2027-01-09T15:00:00-06:00",
+    "end": "2027-01-09T14:00:00-06:00",
     "location": "Pedestrian Coffee",
     "address": "939 W Belmont Ave, Chicago",
     "geo": {
@@ -3484,5 +3484,152 @@
     "sponsor": "Chicago DSA",
     "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.111b87cb-2cd4-4f48-9e36-15870d2f2803",
     "expires": "2027-01-02"
+  },
+  {
+    "id": "canvass-2027-01-23-ipo",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-23T12:00:00-06:00",
+    "end": "2027-01-23T15:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.d15a9236-9869-4b21-9020-4770e7c5c693",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.d15a9236-9869-4b21-9020-4770e7c5c693",
+    "expires": "2027-01-23"
+  },
+  {
+    "id": "canvass-2027-01-23-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-23T11:00:00-06:00",
+    "end": "2027-01-23T14:00:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.9ce6c7cf-f9d5-4e51-95c3-8d0c412f8ba7",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.9ce6c7cf-f9d5-4e51-95c3-8d0c412f8ba7",
+    "expires": "2027-01-23"
+  },
+  {
+    "id": "canvass-2027-01-23-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-23T11:00:00-06:00",
+    "end": "2027-01-23T15:00:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/saturday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-160057",
+    "expires": "2027-01-23"
+  },
+  {
+    "id": "canvass-2027-01-23-sweet-bean",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Raheem Uqdah",
+      "es": "Caminata por Raheem Uqdah"
+    },
+    "line": {
+      "en": "Knock doors for Raheem Uqdah, 3rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Raheem Uqdah, Distrito 3, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-23T13:00:00-06:00",
+    "end": "2027-01-23T16:00:00-06:00",
+    "location": "Sweet Bean",
+    "address": "1152 S Wabash Ave, Chicago",
+    "geo": {
+      "lat": 41.86842,
+      "lng": -87.62592
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.e56495cb-a9cf-45bf-a317-c2e2fb313256",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Friends of Raheem Uqdah",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.e56495cb-a9cf-45bf-a317-c2e2fb313256",
+    "expires": "2027-01-23"
+  },
+  {
+    "id": "canvass-2027-01-23-pedestrian-coffee",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Kalen Luciano",
+      "es": "Caminata por Kalen Luciano"
+    },
+    "line": {
+      "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-23T11:00:00-06:00",
+    "end": "2027-01-23T14:00:00-06:00",
+    "location": "Pedestrian Coffee",
+    "address": "939 W Belmont Ave, Chicago",
+    "geo": {
+      "lat": 41.93987,
+      "lng": -87.65312
+    },
+    "rsvp": "https://www.mobilize.us/palsinforkalen/event/1086167/?timeslot=6707574",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Kalen Luciano for 44th Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=mb.6707574",
+    "expires": "2027-01-23"
   }
 ]
