@@ -3364,7 +3364,7 @@
       "es": "Confirmar asistencia"
     },
     "sponsor": "Kalen Luciano for 44th Ward",
-    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=mb.6707582",
+    "source": "https://www.mobilize.us/palsinforkalen/event/1086167/?timeslot=6707582",
     "expires": "2027-01-10"
   },
   {
@@ -3631,5 +3631,243 @@
     "sponsor": "Kalen Luciano for 44th Ward",
     "source": "https://canvass.chicagodsa.org/?date=upcoming&event=mb.6707574",
     "expires": "2027-01-23"
+  },
+  {
+    "id": "canvass-2027-01-24-ipo",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-24T12:00:00-06:00",
+    "end": "2027-01-24T15:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.333eea53-67e2-48f5-baea-402ab7bf1f24",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.333eea53-67e2-48f5-baea-402ab7bf1f24",
+    "expires": "2027-01-24"
+  },
+  {
+    "id": "canvass-2027-01-24-sweet-bean",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Raheem Uqdah",
+      "es": "Caminata por Raheem Uqdah"
+    },
+    "line": {
+      "en": "Knock doors for Raheem Uqdah, 3rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Raheem Uqdah, Distrito 3, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-24T13:00:00-06:00",
+    "end": "2027-01-24T16:00:00-06:00",
+    "location": "Sweet Bean",
+    "address": "1152 S Wabash Ave, Chicago",
+    "geo": {
+      "lat": 41.86842,
+      "lng": -87.62592
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.23d30341-7212-4b03-856b-87f06f4d8ca4",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Friends of Raheem Uqdah",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.23d30341-7212-4b03-856b-87f06f4d8ca4",
+    "expires": "2027-01-24"
+  },
+  {
+    "id": "canvass-2027-01-24-pedestrian-coffee",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Kalen Luciano",
+      "es": "Caminata por Kalen Luciano"
+    },
+    "line": {
+      "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-24T14:00:00-06:00",
+    "end": "2027-01-24T17:00:00-06:00",
+    "location": "Pedestrian Coffee",
+    "address": "939 W Belmont Ave, Chicago",
+    "geo": {
+      "lat": 41.93987,
+      "lng": -87.65312
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.6d6c64a2-3843-40c3-9374-29300f32cc4d",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Red Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.6d6c64a2-3843-40c3-9374-29300f32cc4d",
+    "expires": "2027-01-24"
+  },
+  {
+    "id": "canvass-2027-01-05-pedestrian-coffee",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Kalen Luciano",
+      "es": "Caminata por Kalen Luciano"
+    },
+    "line": {
+      "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-05T07:00:00-06:00",
+    "end": "2027-01-05T08:30:00-06:00",
+    "location": "Pedestrian Coffee",
+    "address": "939 W Belmont Ave, Chicago",
+    "geo": {
+      "lat": 41.93987,
+      "lng": -87.65312
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.111b91d1-6a3f-4796-831f-06eab79bfffb",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Red Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.111b91d1-6a3f-4796-831f-06eab79bfffb",
+    "expires": "2027-01-05"
+  },
+  {
+    "id": "canvass-2027-01-12-pedestrian-coffee",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Kalen Luciano",
+      "es": "Caminata por Kalen Luciano"
+    },
+    "line": {
+      "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-12T07:00:00-06:00",
+    "end": "2027-01-12T08:30:00-06:00",
+    "location": "Pedestrian Coffee",
+    "address": "939 W Belmont Ave, Chicago",
+    "geo": {
+      "lat": 41.93987,
+      "lng": -87.65312
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.68fd8877-50ee-4f5c-8302-f6dca344d51f",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Red Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.68fd8877-50ee-4f5c-8302-f6dca344d51f",
+    "expires": "2027-01-12"
+  },
+  {
+    "id": "canvass-2027-01-19-pedestrian-coffee",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Kalen Luciano",
+      "es": "Caminata por Kalen Luciano"
+    },
+    "line": {
+      "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-19T07:00:00-06:00",
+    "end": "2027-01-19T08:30:00-06:00",
+    "location": "Pedestrian Coffee",
+    "address": "939 W Belmont Ave, Chicago",
+    "geo": {
+      "lat": 41.93987,
+      "lng": -87.65312
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.8efec8ee-8326-4885-a922-6920ff40fa1d",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Red Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.8efec8ee-8326-4885-a922-6920ff40fa1d",
+    "expires": "2027-01-19"
+  },
+  {
+    "id": "meetup-2026-12-27-city-hall",
+    "kind": "meetup",
+    "title": {
+      "en": "City Hall: Fund Our Libraries",
+      "es": "Al Ayuntamiento por las bibliotecas"
+    },
+    "line": {
+      "en": "Fill City Hall for the budget: Finance Committee at 12 PM, full City Council at 1 PM.",
+      "es": "Llenemos el Ayuntamiento por el presupuesto: Comité de Finanzas a las 12 del día, Concejo en pleno a la 1 de la tarde."
+    },
+    "start": "2026-12-27T12:00:00-06:00",
+    "end": null,
+    "location": {
+      "en": "Chicago City Hall",
+      "es": "Ayuntamiento de Chicago"
+    },
+    "address": "121 N LaSalle St, Chicago",
+    "geo": {
+      "lat": 41.88338,
+      "lng": -87.63234
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Tell us you're coming",
+      "es": "Avísanos que vienes"
+    },
+    "sponsor": null,
+    "source": "https://www.instagram.com/bslfor25/reel/DhVX13CtL6l/",
+    "expires": "2026-12-27"
+  },
+  {
+    "id": "meetup-2026-12-28-city-hall",
+    "kind": "meetup",
+    "title": {
+      "en": "City Hall: Fund Our Libraries",
+      "es": "Al Ayuntamiento por las bibliotecas"
+    },
+    "line": {
+      "en": "Come back to City Hall when the Budget Committee meets at 9:30 AM.",
+      "es": "Regresa al Ayuntamiento cuando se reúna el Comité de Presupuesto a las 9:30 de la mañana."
+    },
+    "start": "2026-12-28T09:30:00-06:00",
+    "end": null,
+    "location": {
+      "en": "Chicago City Hall",
+      "es": "Ayuntamiento de Chicago"
+    },
+    "address": "121 N LaSalle St, Chicago",
+    "geo": {
+      "lat": 41.88338,
+      "lng": -87.63234
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Tell us you're coming",
+      "es": "Avísanos que vienes"
+    },
+    "sponsor": null,
+    "source": "https://chicityclerkelms.chicago.gov/Meeting/?meetingId=F843177D-59FE-F111-A2D0-001DD80B58E5",
+    "expires": "2026-12-28"
   }
 ]

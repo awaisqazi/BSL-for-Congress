@@ -1,5 +1,55 @@
 [
   {
+    "slug": "2026-12-27-city-hall-budget",
+    "date": "2026-12-24",
+    "kind": "event",
+    "title": {
+      "en": "Back to City Hall Sunday and Monday",
+      "es": "Volvemos al Ayuntamiento domingo y lunes"
+    },
+    "summary": {
+      "en": "Neighbors stopped the budget cuts this week, and we need a full City Hall again on Sunday, December 27 at 12 PM and Monday, December 28 at 9:30 AM.",
+      "es": "Los vecinos frenaron los recortes esta semana, y hay que llenar otra vez el Ayuntamiento el domingo 27 de diciembre a las 12 del día y el lunes 28 de diciembre a las 9:30 de la mañana."
+    },
+    "body": {
+      "en": [
+        "This week some members of City Council tried to force a vote on a budget that would gut our libraries, push thousands of Chicagoans toward homelessness and cut emergency services. Working people packed City Hall and stopped it.",
+        "It is not over. Sunday, December 27: the Finance Committee meets at 12 PM and the full City Council at 1 PM. Monday, December 28: the Budget Committee meets at 9:30 AM and City Council at 11 AM. Everything is at City Hall, 121 N LaSalle St.",
+        "Fund our libraries. Protect our neighbors. No cuts to working families. Come with a neighbor, and then knock doors with us."
+      ],
+      "es": [
+        "Esta semana un grupo de concejales intentó forzar el voto de un presupuesto que cerraría bibliotecas, dejaría a miles de personas en riesgo de quedarse sin hogar y recortaría servicios de emergencia. Bibliotecarios, personas de la tercera edad y vecinos llenaron el Ayuntamiento y lo frenaron.",
+        "Esto no se ha acabado. Domingo 27 de diciembre: el Comité de Finanzas se reúne a las 12 del día y el Concejo en pleno a la 1 de la tarde. Lunes 28 de diciembre: el Comité de Presupuesto se reúne a las 9:30 de la mañana y el Concejo a las 11 de la mañana. Todo es en el Ayuntamiento, 121 N LaSalle St.",
+        "Que se financien nuestras bibliotecas. Que se proteja a nuestros vecinos. Ni un recorte a las familias trabajadoras. Ven con un vecino y después toca puertas con nosotros."
+      ]
+    },
+    "event": {
+      "start": "2026-12-27T12:00:00-06:00",
+      "end": "2026-12-28",
+      "location": {
+        "en": "Chicago City Hall, 121 N LaSalle St",
+        "es": "Ayuntamiento de Chicago, 121 N LaSalle St"
+      }
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Official meeting calendar",
+          "es": "Calendario oficial de sesiones"
+        },
+        "href": "https://chicityclerkelms.chicago.gov/Meetings/"
+      }
+    ],
+    "source": {
+      "label": {
+        "en": "Byron Sigcho Lopez for 25th Ward Alderman, Instagram, December 24, 2026",
+        "es": "Byron Sigcho Lopez for 25th Ward Alderman, Instagram, 24 de diciembre de 2026"
+      },
+      "href": "https://www.instagram.com/bslfor25/reel/DhVX13CtL6l/"
+    },
+    "expires": "2026-12-28"
+  },
+  {
     "slug": "2026-12-23-stop-the-budget-cuts",
     "date": "2026-12-22",
     "kind": "event",
