@@ -3126,13 +3126,13 @@
       "lat": 41.86842,
       "lng": -87.62592
     },
-    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.306eb553-c786-418c-9fb2-e427fcaaafa0",
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.12e97572-71a3-4e84-aa4d-e0a39da0de22",
     "action": {
       "en": "RSVP",
       "es": "Confirmar asistencia"
     },
-    "sponsor": "Friends of Raheem Uqdah",
-    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.306eb553-c786-418c-9fb2-e427fcaaafa0",
+    "sponsor": "Queer Socialists Working Group",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.12e97572-71a3-4e84-aa4d-e0a39da0de22",
     "expires": "2027-01-03"
   },
   {
@@ -3149,11 +3149,11 @@
     },
     "start": "2027-01-09T13:00:00-06:00",
     "end": "2027-01-09T16:00:00-06:00",
-    "location": "Sweet Bean",
-    "address": "1152 S Wabash Ave, Chicago",
+    "location": "Peach's",
+    "address": "4652 S King Dr, Chicago",
     "geo": {
-      "lat": 41.86842,
-      "lng": -87.62592
+      "lat": 41.81023,
+      "lng": -87.61695
     },
     "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.252ca5db-644d-4862-8545-f425cc4708f6",
     "action": {
@@ -3178,11 +3178,11 @@
     },
     "start": "2027-01-10T13:00:00-06:00",
     "end": "2027-01-10T16:00:00-06:00",
-    "location": "Sweet Bean",
-    "address": "1152 S Wabash Ave, Chicago",
+    "location": "Boxville",
+    "address": "330 E 51st St, Chicago",
     "geo": {
-      "lat": 41.86842,
-      "lng": -87.62592
+      "lat": 41.80213,
+      "lng": -87.61789
     },
     "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.3115be36-7387-4d50-8cef-7086d6f34080",
     "action": {
@@ -3927,5 +3927,123 @@
     "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
     "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155981",
     "expires": "2027-01-26"
+  },
+  {
+    "id": "canvass-2027-01-03-lvl-up-coffee",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Raheem Uqdah",
+      "es": "Caminata por Raheem Uqdah"
+    },
+    "line": {
+      "en": "Knock doors for Raheem Uqdah, 3rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Raheem Uqdah, Distrito 3, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-03T13:00:00-06:00",
+    "end": "2027-01-03T16:00:00-06:00",
+    "location": "LVL UP COFFEE",
+    "address": "70 E Pershing Rd, Ste 1W, Chicago",
+    "geo": {
+      "lat": 41.82381,
+      "lng": -87.62367
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.306eb553-c786-418c-9fb2-e427fcaaafa0",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Friends of Raheem Uqdah",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.306eb553-c786-418c-9fb2-e427fcaaafa0",
+    "expires": "2027-01-03"
+  },
+  {
+    "id": "canvass-2027-01-27-united-neighbors-35",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Anthony Quezada",
+      "es": "Caminata por Anthony Quezada"
+    },
+    "line": {
+      "en": "Knock doors for Anthony Quezada, 35th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Anthony Quezada, Distrito 35, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-27T17:30:00-06:00",
+    "end": "2027-01-27T19:30:00-06:00",
+    "location": "United Neighbors of the 35th Ward",
+    "address": "2934 N Milwaukee Ave, Unit D, Chicago",
+    "geo": {
+      "lat": 41.93453,
+      "lng": -87.71648
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.b2618456-80fc-432e-a981-d34f00c22f06",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Blue Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.b2618456-80fc-432e-a981-d34f00c22f06",
+    "expires": "2027-01-27"
+  },
+  {
+    "id": "canvass-2027-01-28-33rd-ward-working-families",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Rossana Rodríguez Sánchez",
+      "es": "Caminata por Rossana Rodríguez Sánchez"
+    },
+    "line": {
+      "en": "Knock doors for Rossana Rodríguez Sánchez, 33rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Rossana Rodríguez Sánchez, Distrito 33, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-28T17:30:00-06:00",
+    "end": "2027-01-28T19:30:00-06:00",
+    "location": "33rd Ward Working Families Office",
+    "address": "3248 W Montrose Ave, Chicago",
+    "geo": {
+      "lat": 41.96123,
+      "lng": -87.70981
+    },
+    "rsvp": "https://www.rossanafor33.org/tuesday-and-thursday-canvasses",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Rossana Rodríguez Sánchez for 33rd Ward",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=ics.rossana33-meci-155988",
+    "expires": "2027-01-28"
+  },
+  {
+    "id": "meetup-2026-12-29-city-hall",
+    "kind": "meetup",
+    "title": {
+      "en": "City Hall: Fund Our Libraries",
+      "es": "Al Ayuntamiento por las bibliotecas"
+    },
+    "line": {
+      "en": "Come back to City Hall when City Council meets on the budget at 9:45 AM.",
+      "es": "Regresa al Ayuntamiento cuando el Concejo se reúna por el presupuesto a las 9:45 de la mañana."
+    },
+    "start": "2026-12-29T09:45:00-06:00",
+    "end": null,
+    "location": {
+      "en": "Chicago City Hall",
+      "es": "Ayuntamiento de Chicago"
+    },
+    "address": "121 N LaSalle St, Chicago",
+    "geo": {
+      "lat": 41.88338,
+      "lng": -87.63234
+    },
+    "rsvp": null,
+    "action": {
+      "en": "Tell us you're coming",
+      "es": "Avísanos que vienes"
+    },
+    "sponsor": null,
+    "source": "https://chicityclerkelms.chicago.gov/Meeting/?meetingId=9FBFBF41-D7FF-F111-A2D0-001DD80B58E5",
+    "expires": "2026-12-29"
   }
 ]

@@ -1,5 +1,61 @@
 [
   {
+    "slug": "2026-12-29-city-hall-budget",
+    "date": "2026-12-28",
+    "kind": "event",
+    "title": {
+      "en": "City Hall again Tuesday, 9:45 AM",
+      "es": "Otra vez al Ayuntamiento, martes 9:45"
+    },
+    "summary": {
+      "en": "City Council meets on the budget Tuesday, December 29 at 9:45 AM, and we need neighbors in the room at City Hall, 121 N LaSalle St.",
+      "es": "El Concejo se reúne por el presupuesto el martes 29 de diciembre a las 9:45 de la mañana, y necesitamos a los vecinos presentes en el Ayuntamiento, 121 N LaSalle St."
+    },
+    "body": {
+      "en": [
+        "Twice in one week, the corporate caucus tried to force through an austerity budget, and twice it failed. Their plan would shut down 18 public libraries and cut deep into housing services and youth jobs.",
+        "Tuesday, December 29: City Council holds a special meeting at 9:45 AM, with its regular meeting set for 10 AM. Both are in the Council Chamber, 2nd floor, City Hall, 121 N LaSalle St.",
+        "Tax the rich. Fund our libraries. Pass a moral budget. Bring a neighbor on Tuesday, and then knock doors with us."
+      ],
+      "es": [
+        "Dos veces en una semana, el caucus corporativo intentó imponer un presupuesto de austeridad, y dos veces fracasó. Su plan cerraría 18 bibliotecas públicas y recortaría servicios de vivienda y empleos para jóvenes.",
+        "Martes 29 de diciembre: el Concejo tiene una sesión especial a las 9:45 de la mañana, y su sesión ordinaria está programada para las 10 de la mañana. Las dos son en la sala del Concejo, segundo piso del Ayuntamiento, 121 N LaSalle St.",
+        "Que paguen los ricos. Que se financien nuestras bibliotecas. Queremos un presupuesto moral. Ven el martes con un vecino y después toca puertas con nosotros."
+      ]
+    },
+    "event": {
+      "start": "2026-12-29T09:45:00-06:00",
+      "location": {
+        "en": "Chicago City Hall, 121 N LaSalle St",
+        "es": "Ayuntamiento de Chicago, 121 N LaSalle St"
+      }
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Official meeting notice",
+          "es": "Aviso oficial de la sesión"
+        },
+        "href": "https://chicityclerkelms.chicago.gov/Meeting/?meetingId=9FBFBF41-D7FF-F111-A2D0-001DD80B58E5"
+      },
+      {
+        "label": {
+          "en": "Watch Byron on the budget",
+          "es": "Mira a Byron sobre el presupuesto"
+        },
+        "href": "https://www.instagram.com/bslfor25/reel/DheluZHNgk1/"
+      }
+    ],
+    "source": {
+      "label": {
+        "en": "Byron Sigcho Lopez for 25th Ward Alderman, Instagram, December 28, 2026",
+        "es": "Byron Sigcho Lopez for 25th Ward Alderman, Instagram, 28 de diciembre de 2026"
+      },
+      "href": "https://www.instagram.com/bslfor25/reel/DhgACYYDavo/"
+    },
+    "expires": "2026-12-29"
+  },
+  {
     "slug": "2026-12-27-city-hall-budget",
     "date": "2026-12-24",
     "kind": "event",
