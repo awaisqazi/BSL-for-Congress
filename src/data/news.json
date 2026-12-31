@@ -1,5 +1,50 @@
 [
   {
+    "slug": "2026-12-29-byron-votes-no-budget",
+    "date": "2026-12-29",
+    "kind": "news",
+    "title": {
+      "en": "Byron voted no on the budget",
+      "es": "Byron votó no al presupuesto"
+    },
+    "summary": {
+      "en": "City Council passed the 2027 budget 27 to 23 on December 29, Byron voted no, and in January we take the fight to Springfield.",
+      "es": "El Concejo aprobó el presupuesto de 2027 por 27 votos contra 23 el 29 de diciembre, Byron votó en contra, y en enero llevamos la lucha a Springfield."
+    },
+    "body": {
+      "en": [
+        "On Tuesday, December 29, City Council passed the 2027 budget 27 to 23. Byron voted no. The final plan landed late Monday night, and the vote came the next day, with almost no time to read it and no real public debate.",
+        "Neighbors packed City Hall again and again to say no to cuts. The first version of this plan put 18 library branches at risk of closing. The version that passed funds the libraries, but it still cuts youth jobs and emergency housing, and it puts more fines and fees on working families.",
+        "In January we go to Springfield to tax the millionaires, fund our schools and stop property tax hikes. It takes a lot of neighbors to win that. Start on your own block: knock doors with us."
+      ],
+      "es": [
+        "El martes 29 de diciembre, el Concejo aprobó el presupuesto de 2027 por 27 votos contra 23. Byron votó en contra. El plan final llegó el lunes por la noche y se votó al día siguiente, casi sin tiempo para leerlo y sin un debate público de verdad.",
+        "Los vecinos llenaron el Ayuntamiento una y otra vez para decir no a los recortes. La primera versión de este plan ponía en riesgo de cierre a 18 bibliotecas. La que se aprobó sí financia las bibliotecas, pero todavía recorta empleos para jóvenes y vivienda de emergencia, y les carga más multas y cuotas a las familias trabajadoras.",
+        "En enero vamos a Springfield para que paguen los millonarios, para que se financien nuestras escuelas y para frenar las alzas en los impuestos a la propiedad. Para ganar hacemos falta muchos vecinos. Empieza en tu propia cuadra: toca puertas con nosotros."
+      ]
+    },
+    "links": [
+      {
+        "label": {
+          "en": "Watch Byron's message",
+          "es": "Mira el mensaje de Byron"
+        },
+        "href": "https://www.instagram.com/25thwardoffice/reel/Dhjp3s1vLlA/"
+      },
+      {
+        "label": {
+          "en": "What changed in the budget",
+          "es": "Qué cambió en el presupuesto"
+        },
+        "href": "https://chicago.suntimes.com/city-hall/2026/12/29/chicago-city-council-budget-mayor-brandon-johnson"
+      }
+    ],
+    "source": {
+      "label": "Block Club Chicago, Dec 30, 2026",
+      "href": "https://blockclubchicago.org/2026/12/30/chicago-narrowly-avoided-a-government-shutdown-but-is-anyone-happy-with-the-budget/"
+    }
+  },
+  {
     "slug": "2026-12-29-city-hall-budget",
     "date": "2026-12-28",
     "kind": "event",
