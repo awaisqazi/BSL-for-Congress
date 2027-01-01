@@ -3149,11 +3149,11 @@
     },
     "start": "2027-01-09T13:00:00-06:00",
     "end": "2027-01-09T16:00:00-06:00",
-    "location": "Peach's",
-    "address": "4652 S King Dr, Chicago",
+    "location": "Soul Ramen",
+    "address": "508 E Pershing Rd, Chicago",
     "geo": {
-      "lat": 41.81023,
-      "lng": -87.61695
+      "lat": 41.82393,
+      "lng": -87.61404
     },
     "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.252ca5db-644d-4862-8545-f425cc4708f6",
     "action": {
@@ -3178,11 +3178,11 @@
     },
     "start": "2027-01-10T13:00:00-06:00",
     "end": "2027-01-10T16:00:00-06:00",
-    "location": "Boxville",
-    "address": "330 E 51st St, Chicago",
+    "location": "Patio",
+    "address": "1800 S Wabash Ave, Chicago",
     "geo": {
-      "lat": 41.80213,
-      "lng": -87.61789
+      "lat": 41.8578,
+      "lng": -87.62569
     },
     "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.3115be36-7387-4d50-8cef-7086d6f34080",
     "action": {
@@ -3277,7 +3277,7 @@
       "es": "Confirmar asistencia"
     },
     "sponsor": "Kalen Luciano for 44th Ward",
-    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.edc9b03d-0072-4884-9133-c57f93f6f7cd",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.b1936ca5-f4e8-4326-98d5-385851d34f92",
     "expires": "2027-01-02"
   },
   {
@@ -3306,7 +3306,7 @@
       "es": "Confirmar asistencia"
     },
     "sponsor": "Kalen Luciano for 44th Ward",
-    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.feacebd6-018b-483c-b953-2ab855317a8a",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.0d80f088-f9ee-40ec-ac42-c3f65da0a1f9",
     "expires": "2027-01-03"
   },
   {
@@ -3422,7 +3422,7 @@
       "es": "Confirmar asistencia"
     },
     "sponsor": "Kalen Luciano for 44th Ward",
-    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.daa57d05-1576-4fb7-a739-a1b52c9bcb4c",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.07a33fcf-a9eb-4b68-a398-9147eeb99e2f",
     "expires": "2027-01-17"
   },
   {
@@ -3470,8 +3470,8 @@
     },
     "start": "2027-01-02T11:30:00-06:00",
     "end": "2027-01-02T14:00:00-06:00",
-    "location": "Institute of Cultural Affairs",
-    "address": "4750 N Sheridan Rd, Ste 429, Chicago",
+    "location": "Chicago DSA Uptown Office",
+    "address": "4750 N Sheridan Rd, Room 479, Chicago",
     "geo": {
       "lat": 41.96847,
       "lng": -87.65489
@@ -3629,7 +3629,7 @@
       "es": "Confirmar asistencia"
     },
     "sponsor": "Kalen Luciano for 44th Ward",
-    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.ac581be5-536c-4e13-bca6-6ed6ac63ecef",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.77384f2b-7f96-45d6-b7c3-dc4d2f9bb68a",
     "expires": "2027-01-23"
   },
   {
@@ -4279,5 +4279,123 @@
     "sponsor": "Friends of Raheem Uqdah",
     "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.00b5d331-d827-469d-a900-92ca38318e16",
     "expires": "2027-01-30"
+  },
+  {
+    "id": "canvass-2027-01-02-bee-branch-library",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Raheem Uqdah",
+      "es": "Caminata por Raheem Uqdah"
+    },
+    "line": {
+      "en": "Knock doors for Raheem Uqdah, 3rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Raheem Uqdah, Distrito 3, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-02T13:00:00-06:00",
+    "end": "2027-01-02T16:00:00-06:00",
+    "location": "Chicago Public Library Bee Branch",
+    "address": "3647 S State St, Chicago",
+    "geo": {
+      "lat": 41.82837,
+      "lng": -87.62642
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.b2c7b23f-b5eb-45e3-ae53-183ff4cec61c",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Friends of Raheem Uqdah",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.b2c7b23f-b5eb-45e3-ae53-183ff4cec61c",
+    "expires": "2027-01-02"
+  },
+  {
+    "id": "canvass-2027-01-31-ipo",
+    "kind": "canvass",
+    "title": {
+      "en": "Canvass for Byron",
+      "es": "Caminata por Byron"
+    },
+    "line": {
+      "en": "Knock doors with neighbors and talk with them about the ward.",
+      "es": "Toca puertas con tus vecinos y platica con ellos sobre el distrito."
+    },
+    "start": "2027-01-31T12:00:00-06:00",
+    "end": "2027-01-31T15:00:00-06:00",
+    "location": {
+      "en": "25th Ward IPO office",
+      "es": "Oficina del 25th Ward IPO"
+    },
+    "address": "2102 W Cermak Rd, Chicago",
+    "geo": {
+      "lat": 41.85219,
+      "lng": -87.67842
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.2beecd5f-9d48-44fc-8078-20d0867efc02",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.2beecd5f-9d48-44fc-8078-20d0867efc02",
+    "expires": "2027-01-31"
+  },
+  {
+    "id": "canvass-2027-01-31-sweet-bean",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Raheem Uqdah",
+      "es": "Caminata por Raheem Uqdah"
+    },
+    "line": {
+      "en": "Knock doors for Raheem Uqdah, 3rd Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Raheem Uqdah, Distrito 3, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-31T13:00:00-06:00",
+    "end": "2027-01-31T16:00:00-06:00",
+    "location": "Sweet Bean",
+    "address": "1152 S Wabash Ave, Chicago",
+    "geo": {
+      "lat": 41.86842,
+      "lng": -87.62592
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.f6a825d2-08af-4880-be22-d81a54ecebd0",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Friends of Raheem Uqdah",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.f6a825d2-08af-4880-be22-d81a54ecebd0",
+    "expires": "2027-01-31"
+  },
+  {
+    "id": "canvass-2027-01-31-pedestrian-coffee",
+    "kind": "canvass",
+    "slate": true,
+    "title": {
+      "en": "Canvass for Kalen Luciano",
+      "es": "Caminata por Kalen Luciano"
+    },
+    "line": {
+      "en": "Knock doors for Kalen Luciano, 44th Ward, who runs with Byron on the Socialist Slate.",
+      "es": "Toca puertas por Kalen Luciano, Distrito 44, que va con Byron en la Planilla Socialista."
+    },
+    "start": "2027-01-31T14:00:00-06:00",
+    "end": "2027-01-31T17:00:00-06:00",
+    "location": "Pedestrian Coffee",
+    "address": "939 W Belmont Ave, Chicago",
+    "geo": {
+      "lat": 41.93987,
+      "lng": -87.65312
+    },
+    "rsvp": "https://canvass.chicagodsa.org/?date=upcoming&event=an.d34a67b5-cf71-4f35-9ac7-2fbb050875b0",
+    "action": {
+      "en": "RSVP",
+      "es": "Confirmar asistencia"
+    },
+    "sponsor": "Chicago DSA North Side Red Line Branch",
+    "source": "https://canvass.chicagodsa.org/?date=upcoming&event=an.d34a67b5-cf71-4f35-9ac7-2fbb050875b0",
+    "expires": "2027-01-31"
   }
 ]
